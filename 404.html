@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@300..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -18,12 +18,12 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="wordmark" href="/">Riko Miyagi</a>
-    <nav class="site-nav" aria-label="Main">
+    <a class="wordmark" href="/" translate="no">Riko Miyagi</a>
+    <nav class="site-nav" aria-label="Sections">
       <ul role="list">
-        <li><a href="/projects.html">Projects</a></li>
-        <li><a href="/experience.html">Experience</a></li>
-        <li><a href="/life.html">Outside work</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#about">About</a></li>
         <li><a href="/resume.pdf">Résumé</a></li>
       </ul>
     </nav>
@@ -31,22 +31,23 @@
 </header>
 
 <main id="main">
-  <div class="wrap page-intro">
-    <h1>Page not found</h1>
-    <p>There’s nothing at this address. It may have moved when the site was redesigned. Try the <a href="/">home page</a> or the <a href="/projects.html">projects</a>.</p>
-  </div>
+  <section class="hero" aria-labelledby="nf-title">
+    <div class="wrap">
+      <h1 id="nf-title">Page not found</h1>
+      <p class="lede">There’s nothing at this address. The site is now a single page, so try the <a href="/">home page</a>, or go straight to the <a href="/#projects">projects</a> or <a href="/#experience">experience</a>.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <p class="footer-name">Riko Miyagi</p>
+    <h2 class="footer-title">Open to May–August 2027 <span class="nowrap">co-op</span> roles in energy and data.</h2>
     <ul class="footer-links" role="list">
-      <li><a href="mailto:rmiyagi@uwaterloo.ca">rmiyagi@uwaterloo.ca</a></li>
+      <li><a class="email" href="mailto:rmiyagi@uwaterloo.ca">rmiyagi@uwaterloo.ca</a></li>
       <li><a href="https://www.linkedin.com/in/rikomiyagi">LinkedIn</a></li>
       <li><a href="https://github.com/riko-miyagi">GitHub</a></li>
       <li><a href="/resume.pdf">Résumé (PDF)</a></li>
     </ul>
-    <p class="colophon">Set in Ysabeau Office. Map boundaries from Natural Earth; grid data from Ember.</p>
   </div>
 </footer>
 </body>

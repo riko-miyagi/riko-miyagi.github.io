@@ -1,36 +1,8 @@
-// Map tooltips and the chart crosshair. Both are extras: the same information is in the
-// project list under the map and the data table under the chart.
+// Two small enhancements; the page works fully without them.
+// 1. The header nav marks the section currently in view.
+// 2. The grid carbon chart gets a crosshair and tooltip, read from its own data table.
 (() => {
   'use strict';
-
-  // Show `tip` inside `box` near the box-relative point (x, y), flipping sides to stay inside.
-  function place(tip, box, x, y) {
-    tip.hidden = false;
-    const bw = box.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
-    let left = x + 14;
-    if (left + tw > bw) left = x - 14 - tw;
-    if (left < 0) left = Math.max(0, Math.min(bw - tw, x - tw / 2));
-    let top = y - th - 12;
-    if (top < 0) top = y + 18;
-    tip.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
-  }
-
-  // Show `tip` beside a vertical line at x, centred on y; used for the chart crosshair.
-  // When neither side has room (narrow phones), drop it below the plot (`below`) rather than over the lines.
-  function placeBeside(tip, box, x, y, below) {
-    tip.hidden = false;
-    const bw = box.clientWidth, bh = box.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight;
-    let left, top;
-    if (x + 16 + tw <= bw) left = x + 16;
-    else if (x - 16 - tw >= 0) left = x - 16 - tw;
-    if (left === undefined) {
-      left = Math.min(Math.max(0, x - tw / 2), Math.max(0, bw - tw));
-      top = below;
-    } else {
-      top = Math.min(Math.max(0, y - th / 2), Math.max(0, bh - th));
-    }
-    tip.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
-  }
 
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
@@ -39,63 +11,44 @@
     return el;
   };
 
-  const closers = [];
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closers.forEach((c) => c(null)); });
-  document.addEventListener('pointerdown', (e) => closers.forEach((c) => c(e.target)));
-
-  /* Map: which projects each highlighted country holds. */
-  const map = document.querySelector('.atlas-map');
-  if (map) {
-    const tip = map.querySelector('.tip');
-    let active = null;
-
-    const show = (el, x, y) => {
-      if (active !== el) {
-        if (active) active.classList.remove('is-active');
-        active = el;
-        el.classList.add('is-active');
-        const projects = el.dataset.projects.split('|');
-        const list = make('ul');
-        projects.forEach((p) => list.append(make('li', '', p)));
-        const count = `${projects.length} project${projects.length === 1 ? '' : 's'}`;
-        tip.replaceChildren(make('strong', '', el.dataset.name), make('span', 'tip-sub', count), list);
-      }
-      place(tip, map, x, y);
-    };
-    const hide = () => {
-      if (active) active.classList.remove('is-active');
-      active = null;
-      tip.hidden = true;
-    };
-    const local = (e) => {
-      const r = map.getBoundingClientRect();
-      return [e.clientX - r.left, e.clientY - r.top];
-    };
-
-    map.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const el = e.target.closest('.country');
-      if (el) show(el, ...local(e));
-      else hide();
-    });
-    map.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
-    map.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse') return;
-      const el = e.target.closest('.country');
-      if (el) show(el, ...local(e));
-    });
-    map.addEventListener('focusin', (e) => {
-      const el = e.target.closest('.country');
-      if (!el || el === active) return;
-      const r = el.getBoundingClientRect(), m = map.getBoundingClientRect();
-      show(el, r.left + r.width / 2 - m.left, r.top + r.height / 2 - m.top);
-    });
-    map.addEventListener('focusout', hide);
-    closers.push((target) => { if (!target || !map.contains(target)) hide(); });
+  /* Nav: aria-current on the link for the section crossing the middle of the viewport.
+     Every section is watched, so one without a nav link (Skills) clears the mark. */
+  const links = [...document.querySelectorAll('.site-nav a[href^="#"]')];
+  const linkFor = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const watched = [...document.querySelectorAll('main > section[id]')];
+  if ('IntersectionObserver' in window && links.length && watched.length) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        const link = linkFor.get(entry.target.id);
+        if (link) link.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    watched.forEach((el) => observer.observe(el));
   }
 
-  /* Chart: crosshair and tooltip, read from the chart's own data table. The plot is also a
-     slider over the years, so screen readers hear each year's values as the arrow keys move it. */
+  // Show `tip` beside a vertical line at x, centred on y. When neither side has room
+  // (narrow phones), lift it above the plot, whose top edge is `plotTop`. There it covers
+  // the caption, not the lines, the controls under the chart or the text after it.
+  function placeBeside(tip, box, x, y, plotTop) {
+    tip.hidden = false;
+    const bw = box.clientWidth, bh = box.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left, top;
+    if (x + 16 + tw <= bw) left = x + 16;
+    else if (x - 16 - tw >= 0) left = x - 16 - tw;
+    if (left === undefined) {
+      left = Math.min(Math.max(0, x - tw / 2), Math.max(0, bw - tw));
+      top = Math.max(0, plotTop - th - 8);
+    } else {
+      top = Math.min(Math.max(0, y - th / 2), Math.max(0, bh - th));
+    }
+    tip.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+  }
+
+  /* Chart: the plot is also a slider over the years, so screen readers hear each year's
+     values as the arrow keys move it. It only becomes one here, so without this script
+     it isn't a focusable control that ignores its keys. */
   document.querySelectorAll('[data-chart]').forEach((chart) => {
     const plot = chart.querySelector('.chart-plot');
     const tip = chart.querySelector('.tip');
@@ -108,12 +61,23 @@
       values: [...tr.cells].slice(1).map((td) => +(td.dataset.v || td.textContent)),
     }));
     const fmt = (v) => Math.round(v).toLocaleString('en-US');
+    // A year's series, largest value first, as both the tooltip and the slider read them.
+    const ranked = (row) => series.map((_, k) => k).sort((a, b) => row.values[b] - row.values[a]);
 
     const cross = make('span', 'crosshair');
     const markers = series.map((s) => make('span', `marker ${s.key}`));
     [cross, ...markers].forEach((el) => { el.hidden = true; });
     plot.append(cross, ...markers);
     let current = rows.length - 1;
+
+    const announce = (i) => {
+      const row = rows[i];
+      plot.setAttribute('aria-valuenow', String(row.year));
+      plot.setAttribute('aria-valuetext', `${row.year}: ${ranked(row).map((k) => `${series[k].name} ${fmt(row.values[k])}`).join(', ')} grams per kilowatt-hour`);
+    };
+    Object.entries({ role: 'slider', tabindex: 0, 'aria-label': 'Grid carbon intensity by year', 'aria-orientation': 'horizontal', 'aria-valuemin': y0, 'aria-valuemax': y1 })
+      .forEach(([name, value]) => plot.setAttribute(name, String(value)));
+    announce(current);
 
     const render = (i) => {
       current = i;
@@ -127,9 +91,8 @@
         m.style.top = `${100 - (row.values[k] / vmax) * 100}%`;
       });
 
-      const order = series.map((_, k) => k).sort((a, b) => row.values[b] - row.values[a]);
       const values = make('table');
-      order.forEach((k) => {
+      ranked(row).forEach((k) => {
         const tr = values.insertRow();
         tr.insertCell().append(make('i', series[k].key), series[k].name);
         tr.insertCell().textContent = fmt(row.values[k]);
@@ -137,11 +100,8 @@
       tip.replaceChildren(make('strong', '', String(row.year)), values);
 
       const c = chart.getBoundingClientRect(), p = plot.getBoundingClientRect();
-      const below = p.bottom - c.top + 32;
-      placeBeside(tip, chart, p.left - c.left + (x / 100) * p.width, p.top - c.top + p.height * 0.5, below);
-
-      plot.setAttribute('aria-valuenow', String(row.year));
-      plot.setAttribute('aria-valuetext', `${row.year}: ${order.map((k) => `${series[k].name} ${fmt(row.values[k])}`).join(', ')} grams per kilowatt-hour`);
+      placeBeside(tip, chart, p.left - c.left + (x / 100) * p.width, p.top - c.top + p.height * 0.5, p.top - c.top);
+      announce(i);
     };
     const clear = () => {
       [cross, ...markers].forEach((el) => { el.hidden = true; });
@@ -165,6 +125,8 @@
       e.preventDefault();
       render(Math.min(rows.length - 1, Math.max(0, current + step)));
     });
-    closers.push((target) => { if (!target || !chart.contains(target)) clear(); });
+    // Escape, or a tap anywhere outside the chart, closes the tooltip.
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') clear(); });
+    document.addEventListener('pointerdown', (e) => { if (!chart.contains(e.target)) clear(); });
   });
 })();
