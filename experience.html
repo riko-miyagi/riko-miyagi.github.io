@@ -1,342 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Riko Miyagi: Experience</title>
-<meta name="description" content="Professional experience timeline for Riko Miyagi: energy and GIS roles alongside community teaching and coaching work." />
-
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-<link rel="icon" href="favicon.ico">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience: Riko Miyagi</title>
+<meta name="description" content="Riko Miyagi’s experience: energy data co-op roles at Ecobee and Parity, teaching and coaching, education and skills.">
+<link rel="canonical" href="https://riko-miyagi.github.io/experience.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riko Miyagi">
+<meta property="og:title" content="Experience: Riko Miyagi">
+<meta property="og:description" content="Energy data co-op roles at Ecobee and Parity, teaching and coaching, education and skills.">
+<meta property="og:url" content="https://riko-miyagi.github.io/experience.html">
+<meta property="og:image" content="https://riko-miyagi.github.io/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Riko Miyagi, with a world map of project locations in Canada, Japan, the United States and Europe.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f9fcfe">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-<style>
-  :root {
-    --paper: #E9ECE2;
-    --paper-raised: #E0E4D5;
-    --ink: #202B23;
-    --ink-muted: #4C5546;
-    --line: #BFC6B2;
-    --signal: #2B5F6E;
-    --flag: #B5491F;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { -webkit-font-smoothing: antialiased; }
-
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-weight: 300;
-    line-height: 1.6;
-    font-size: 16px;
-  }
-
-  a { color: inherit; }
-
-  :focus-visible {
-    outline: 2px solid var(--signal);
-    outline-offset: 3px;
-  }
-
-  .mono {
-    font-family: 'IBM Plex Mono', monospace;
-    font-weight: 400;
-  }
-
-  /* ---------- NAV ---------- */
-
-  .site-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 1.6rem 2rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .site-nav .wordmark {
-    font-size: 0.95rem;
-    font-weight: 500;
-    text-decoration: none;
-    letter-spacing: 0.01em;
-  }
-
-  .site-nav ul {
-    list-style: none;
-    display: flex;
-    gap: 1.8rem;
-  }
-
-  .site-nav a {
-    text-decoration: none;
-    font-size: 0.88rem;
-    color: var(--ink-muted);
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-    transition: color 0.15s, border-color 0.15s;
-  }
-
-  .site-nav a:hover,
-  .site-nav a[aria-current="page"] {
-    color: var(--ink);
-    border-bottom-color: var(--signal);
-  }
-
-  /* ---------- PAGE HEAD ---------- */
-
-  .page-head {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 3rem 2rem 2.4rem;
-  }
-
-  .dateline {
-    font-size: 0.82rem;
-    color: var(--ink-muted);
-    margin-bottom: 1rem;
-  }
-
-  .dateline .lead {
-    color: var(--ink-muted);
-  }
-
-  .page-head h1 {
-    font-size: clamp(2rem, 4.5vw, 2.6rem);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    margin-bottom: 0.9rem;
-  }
-
-  .page-link {
-    display: inline-block;
-    font-size: 0.82rem;
-    text-decoration: none;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 1px;
-    transition: border-color 0.15s, color 0.15s;
-  }
-
-  .page-link:hover {
-    color: var(--signal);
-    border-bottom-color: var(--signal);
-  }
-
-  /* ---------- LOG ---------- */
-
-  .log {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 2rem 1rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .entry-row {
-    display: grid;
-    grid-template-columns: 170px 1fr;
-    gap: 0.3rem 2rem;
-    padding: 1.8rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .entry-date {
-    font-size: 0.84rem;
-    color: var(--ink-muted);
-    padding-top: 0.2rem;
-  }
-
-  .entry-role {
-    font-size: 1.02rem;
-    font-weight: 500;
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    margin-bottom: 0.2rem;
-  }
-
-  .entry-org {
-    font-size: 0.88rem;
-    color: var(--ink-muted);
-    margin-bottom: 0.9rem;
-  }
-
-  .entry-bullets {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .entry-bullets li {
-    font-size: 0.9rem;
-    color: var(--ink-muted);
-    line-height: 1.6;
-    padding-left: 1.05rem;
-    position: relative;
-  }
-
-  .entry-bullets li::before {
-    content: '\2013';
-    position: absolute;
-    left: 0;
-    color: var(--signal);
-  }
-
-  .entry-link {
-    text-decoration: none;
-    color: inherit;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 1px;
-    transition: color 0.15s, border-color 0.15s;
-  }
-
-  .entry-link:hover {
-    color: var(--signal);
-    border-bottom-color: var(--signal);
-  }
-
-  .status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--flag);
-    flex-shrink: 0;
-    display: inline-block;
-  }
-
-  /* ---------- FOOTER ---------- */
-
-  footer {
-    max-width: 960px;
-    margin: 3.4rem auto 0;
-    padding: 1.8rem 2rem 2.8rem;
-    border-top: 1px solid var(--line);
-    font-size: 0.78rem;
-    color: var(--ink-muted);
-  }
-
-  /* ---------- RESPONSIVE ---------- */
-
-  @media (max-width: 620px) {
-    .site-nav ul { gap: 1.1rem; }
-    .site-nav a { font-size: 0.8rem; }
-    .entry-row { grid-template-columns: 1fr; gap: 0.3rem; }
-    .entry-date { padding-top: 0; }
-  }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@300..700&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<nav class="site-nav">
-  <a href="index.html" class="wordmark">Riko Miyagi</a>
-  <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="experience.html" aria-current="page">Experience</a></li>
-    <li><a href="projects.html">Projects &amp; Certifications</a></li>
-    <li><a href="life.html">Outside of Work</a></li>
-  </ul>
-</nav>
-
-<section class="page-head">
-  <p class="dateline"><span class="lead">log</span> <span class="mono">6 roles, 2021–present</span></p>
-  <h1>Experience</h1>
-  <a href="resume.pdf" target="_blank" class="page-link mono">resume.pdf</a>
-</section>
-
-<section class="log">
-
-  <div class="entry-row">
-    <div class="entry-date mono">Sep–Dec 2026</div>
-    <div>
-      <p class="entry-role"><span class="status-dot" aria-hidden="true"></span><a href="https://www.linkedin.com/company/ecobee/about/" target="_blank" class="entry-link">Energy Data Analyst Intern</a></p>
-      <p class="entry-org"><a href="https://www.linkedin.com/company/ecobee/about/" target="_blank" class="entry-link">Ecobee, Toronto, ON (Co-op)</a></p>
-      <ul class="entry-bullets">
-        <li>Diagnosed a zip-code formatting bug that was causing a key capture-rate metric to be misreported at 100%, correcting it to the accurate 7.3% and improving the overall capture rate reported across 32 enrollment programs to 15.6%.</li>
-        <li>Calculated demand-response (DR) and grid-response (GR) eligible device counts by zip code and equipment type in BigQuery across 25+ utility and energy program partners, directly informing enrollment and program-expansion decisions.</li>
-        <li>Designed and built an automated Tableau dashboard for thermostat footprint count requests, cutting BigQuery query execution time and accelerating turnaround for utility demand-response programs.</li>
-        <li>Fielded 20+ ad hoc data requests and built custom SQL queries to support program analysis and reporting for the team.</li>
-        <li>Rebuilt core BigQuery reporting tables onto a redesigned data warehouse schema, resolving data-quality gaps in enrollment and device-eligibility fields.</li>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="./">Riko Miyagi</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="experience.html" aria-current="page">Experience</a></li>
+        <li><a href="life.html">Outside work</a></li>
+        <li><a href="resume.pdf">Résumé</a></li>
       </ul>
-    </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-intro">
+    <h1>Experience</h1>
+    <p>Co-op roles in energy data, years of teaching and coaching, and the jobs before them. The one-page version is my <a href="resume.pdf">résumé (PDF)</a>.</p>
   </div>
 
-  <div class="entry-row">
-    <div class="entry-date mono">Jan–Apr 2026</div>
-    <div>
-      <p class="entry-role"><a href="https://www.linkedin.com/company/parityinc/about/" target="_blank" class="entry-link">Energy Measurement and Verification intern</a></p>
-      <p class="entry-org"><a href="https://www.linkedin.com/company/parityinc/about/" target="_blank" class="entry-link">Parity Inc., Toronto, ON (Co-op)</a></p>
-      <ul class="entry-bullets">
-        <li>Measured and verified energy and emissions savings from AI-driven HVAC optimization across 200+ commercial buildings in North America by collecting and analyzing building data.</li>
-        <li>Produced energy savings reports including baseline comparisons and performance analyses to support guaranteed savings commitments for client portfolios.</li>
-        <li>Detected and resolved anomalies in utility billing data across client portfolios, and built automation tools using AppScripts to streamline auditing workflows and reduce manual review time.</li>
-      </ul>
+  <section class="section" aria-labelledby="energy-title">
+    <div class="wrap">
+      <div class="grid">
+        <div class="section-head">
+          <h2 id="energy-title">Energy and data</h2>
+        </div>
+        <div class="section-body">
+          <ul class="roles" role="list">
+            <li class="role">
+              <div class="role-head">
+                <h3>Energy Data Intern</h3>
+                <p class="role-when">Sep–Dec 2026 · Co-op</p>
+              </div>
+              <p class="role-org"><a href="https://www.linkedin.com/company/ecobee/about/">Ecobee</a>, Toronto, ON</p>
+              <ul>
+                <li>Diagnosed a zip-code formatting bug that was causing a key capture-rate metric to be misreported at 100%, correcting it to the accurate 7.3% and improving the overall capture rate reported across 32 enrollment programs to 15.6%.</li>
+                <li>Calculated demand-response (DR) and grid-response (GR) eligible device counts by zip code and equipment type in BigQuery across 25+ utility and energy program partners, directly informing enrollment and program-expansion decisions.</li>
+                <li>Designed and built an automated Tableau dashboard for thermostat footprint count requests, cutting BigQuery query execution time and accelerating turnaround for utility demand-response programs.</li>
+                <li>Fielded 20+ ad hoc data requests and built custom SQL queries to support program analysis and reporting for the team.</li>
+                <li>Rebuilt core BigQuery reporting tables onto a redesigned data warehouse schema, resolving data-quality gaps in enrollment and device-eligibility fields.</li>
+              </ul>
+            </li>
+            <li class="role">
+              <div class="role-head">
+                <h3>Energy Measurement and Verification Intern</h3>
+                <p class="role-when">Jan–Apr 2026 · Co-op</p>
+              </div>
+              <p class="role-org"><a href="https://www.linkedin.com/company/parityinc/about/">Parity Inc.</a>, Toronto, ON</p>
+              <ul>
+                <li>Measured and verified energy and emissions savings from AI-driven HVAC optimization across 200+ commercial buildings in North America.</li>
+                <li>Produced energy savings reports including baseline comparisons and performance analyses to support guaranteed savings commitments for client portfolios.</li>
+                <li>Detected and resolved anomalies in utility billing data across client portfolios, and built automation tools using Google Apps Script to streamline auditing workflows and reduce manual review time.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="entry-row">
-    <div class="entry-date mono">2019–present</div>
-    <div>
-      <p class="entry-role"><a href="https://kwkarate.ca/" target="_blank" class="entry-link">Assistant Coach</a></p>
-      <p class="entry-org"><a href="https://kwkarate.ca/" target="_blank" class="entry-link">KW Meibukan Karate Dojo, Waterloo, ON</a></p>
-      <ul class="entry-bullets">
-        <li>Assisted in teaching children's karate classes, guiding students through drills and skill development.</li>
-        <li>Substitute instructor for adult classes of 30+ students, delivering structured lessons independently.</li>
-      </ul>
+  <section class="section" aria-labelledby="teaching-title">
+    <div class="wrap">
+      <div class="grid">
+        <div class="section-head">
+          <h2 id="teaching-title">Teaching and coaching</h2>
+        </div>
+        <div class="section-body">
+          <ul class="roles" role="list">
+            <li class="role">
+              <div class="role-head">
+                <h3>Assistant Coach</h3>
+                <p class="role-when">2019–present</p>
+              </div>
+              <p class="role-org"><a href="https://kwkarate.ca/">KW Meibukan Karate Dojo</a>, Waterloo, ON</p>
+              <ul>
+                <li>Assisted in teaching children’s karate classes, guiding students through drills and skill development.</li>
+                <li>Substitute instructor for adult classes of 30+ students, delivering structured lessons independently.</li>
+              </ul>
+            </li>
+            <li class="role">
+              <div class="role-head">
+                <h3>Language Teaching Assistant</h3>
+                <p class="role-when">Jul–Sep 2022</p>
+              </div>
+              <p class="role-org"><a href="https://www.linkedin.com/company/st-louis-adult-education/home/">St. Louis Summer Japanese Language Program</a></p>
+              <ul>
+                <li>Assisted lead instructor in teaching a class of 30+ students, supporting lessons and classroom activities.</li>
+                <li>Provided one-on-one help to students and assisted in creating teaching material.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="entry-row">
-    <div class="entry-date mono">Dec 2022–Apr 2023</div>
-    <div>
-      <p class="entry-role"><a href="https://www.linkedin.com/company/chicopee-ski-&amp;-summer-resort/about/" target="_blank" class="entry-link">Line Cook</a></p>
-      <p class="entry-org"><a href="https://www.linkedin.com/company/chicopee-ski-&amp;-summer-resort/about/" target="_blank" class="entry-link">Chicopee Ski Club, Kitchener, ON</a></p>
-      <ul class="entry-bullets">
-        <li>Operated fryers and grill in a fast-paced kitchen environment.</li>
-        <li>Prepared ingredients by cleaning and cutting vegetables and meat.</li>
-        <li>Cleaned dishes, stocked shelves with ingredients, and took orders.</li>
-      </ul>
+  <section class="section" aria-labelledby="earlier-title">
+    <div class="wrap">
+      <div class="grid">
+        <div class="section-head">
+          <h2 id="earlier-title">Earlier work</h2>
+        </div>
+        <div class="section-body">
+          <ul class="roles" role="list">
+            <li class="role">
+              <div class="role-head">
+                <h3>Line Cook</h3>
+                <p class="role-when">Dec 2022–Apr 2023</p>
+              </div>
+              <p class="role-org"><a href="https://www.linkedin.com/company/chicopee-ski-&amp;-summer-resort/about/">Chicopee Ski Club</a>, Kitchener, ON</p>
+              <ul>
+                <li>Operated fryers and grill in a fast-paced kitchen environment.</li>
+                <li>Prepared ingredients by cleaning and cutting vegetables and meat.</li>
+                <li>Cleaned dishes, stocked shelves with ingredients, and took orders.</li>
+              </ul>
+            </li>
+            <li class="role">
+              <div class="role-head">
+                <h3>Cashier and Cleaner</h3>
+                <p class="role-when">Jul 2021–Nov 2022</p>
+              </div>
+              <p class="role-org">Debrodniks Donuts, Kitchener, ON</p>
+              <ul>
+                <li>Worked front-of-house as cashier, greeting customers in a positive and friendly manner.</li>
+                <li>Explained different donut flavours to customers and handled transactions.</li>
+                <li>Cleaned trays, baking racks, and organized the kitchen area.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="entry-row">
-    <div class="entry-date mono">Jul–Sep 2022</div>
-    <div>
-      <p class="entry-role"><a href="https://www.linkedin.com/company/st-louis-adult-education/home/" target="_blank" class="entry-link">Language Teaching Assistant</a></p>
-      <p class="entry-org"><a href="https://www.linkedin.com/company/st-louis-adult-education/home/" target="_blank" class="entry-link">St. Louis Summer Japanese Language Program</a></p>
-      <ul class="entry-bullets">
-        <li>Assisted lead instructor in teaching a class of 30+ students, supporting lessons and classroom activities.</li>
-        <li>Provided one-on-one help to students and assisted in creating teaching material.</li>
-      </ul>
+  <section class="section" aria-labelledby="education-title">
+    <div class="wrap">
+      <div class="grid">
+        <div class="section-head">
+          <h2 id="education-title">Education</h2>
+        </div>
+        <div class="section-body role">
+          <div class="role-head">
+            <h3>Bachelor of Environmental Studies, Geospatial Data Science (Co-op)</h3>
+            <p class="role-when">Expected 2029</p>
+          </div>
+          <p class="role-org">University of Waterloo, Waterloo, ON</p>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="entry-row">
-    <div class="entry-date mono">Jul 2021–Nov 2022</div>
-    <div>
-      <p class="entry-role">Cashier / Cleaner</p>
-      <p class="entry-org">Debrodniks Donuts, Kitchener, ON</p>
-      <ul class="entry-bullets">
-        <li>Worked front-of-house as cashier, greeting customers in a positive and friendly manner.</li>
-        <li>Explained different donut flavours to customers and handled transactions.</li>
-        <li>Cleaned trays, baking racks, and organized the kitchen area.</li>
-      </ul>
+  <section class="section" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="grid">
+        <div class="section-head">
+          <h2 id="skills-title">Skills</h2>
+        </div>
+        <div class="section-body">
+          <dl class="skills">
+            <div>
+              <dt>Languages and querying</dt>
+              <dd>Python, R, SQL, HTML, DrRacket, Google Apps Script</dd>
+            </div>
+            <div>
+              <dt>BI, visualization and warehousing</dt>
+              <dd>Excel, Tableau, Power BI, BigQuery, SQLite</dd>
+            </div>
+            <div>
+              <dt>GIS and remote sensing</dt>
+              <dd>ArcGIS Pro, QGIS, SNAP</dd>
+            </div>
+            <div>
+              <dt>Other</dt>
+              <dd>GitHub, Jupyter, Salesforce, Microsoft and Google ecosystems</dd>
+            </div>
+          </dl>
+          <p class="more"><a href="projects.html#certifications">Certifications</a></p>
+        </div>
+      </div>
     </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-name">Riko Miyagi</p>
+    <ul class="footer-links" role="list">
+      <li><a href="mailto:rmiyagi@uwaterloo.ca">rmiyagi@uwaterloo.ca</a></li>
+      <li><a href="https://www.linkedin.com/in/rikomiyagi">LinkedIn</a></li>
+      <li><a href="https://github.com/riko-miyagi">GitHub</a></li>
+      <li><a href="resume.pdf">Résumé (PDF)</a></li>
+    </ul>
+    <p class="colophon">Set in Ysabeau Office. Map boundaries from Natural Earth; grid data from Ember.</p>
   </div>
-
-</section>
-
-<footer>
-  riko-miyagi.github.io
 </footer>
-
 </body>
 </html>
