@@ -290,7 +290,10 @@ a {
 
 /* ---------- Sections ---------- */
 
-.section { padding-top: var(--space-3xl); }
+/* Sections are padded top and bottom, and every other one sits on a faint tint, so each
+   reads as its own block (every text colour still passes AA on the tint). */
+.section { padding-block: var(--space-2xl); }
+.section-tint { background: var(--paper-2); }
 
 .section-head {
   display: flex;
@@ -621,7 +624,6 @@ details[open] summary::before { transform: rotate(45deg); }
 /* Light text on dark gets a little more line-height and looser tracking than on paper. */
 .site-footer {
   --focus: var(--r2);
-  margin-top: var(--space-3xl);
   background: var(--deep);
   color: var(--paper);
 }
@@ -694,6 +696,9 @@ details[open] summary::before { transform: rotate(45deg); }
    not this and the sticky header at once. */
 @media (max-width: 47.99rem) {
   .site-nav ul { gap: 0 var(--space-s); }
+  /* The header scrolls away on phones and the hero's Résumé button sits just below it,
+     so the nav drops its Résumé link to stay on one line. */
+  .nav-resume { display: none; }
 
   .hero-facts { grid-template-columns: minmax(0, 1fr); }
 
@@ -765,7 +770,7 @@ details[open] summary::before { transform: rotate(45deg); }
 @media print {
   @page { margin: 1.5cm; }
   .site-header, .skip-link, .tip, details summary, .button { display: none; }
-  .section { padding-top: var(--space-xl); }
+  .section { padding-block: var(--space-xl) 0; }
 
   /* Keep headings with what follows, and figures and rows whole, but let long blocks
      such as a whole project split across pages instead of leaving half-empty ones. */

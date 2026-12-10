@@ -6,11 +6,10 @@
 <title>Projects: Riko Miyagi</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://riko-miyagi.github.io/">
-<!-- This page moved to the home page. The script keeps #project links working and sends links to
-     projects that were removed (such as #ontario-liberal) to the list; the meta tag covers browsers
-     without JavaScript. -->
+<!-- This page moved to the home page. The script keeps #project links working and sends any other
+     link to the list; the meta tag covers browsers without JavaScript. -->
 <script>
-  var kept = /^#(japan-energy-futures|smart-thermostat|grid-carbon|fukushima|ontario-demand|wind-farm|tsunami|heat-pump|cyclistic|certifications)$/;
+  var kept = /^#(japan-energy-futures|smart-thermostat|grid-carbon|fukushima|ontario-demand|wind-farm|tsunami|heat-pump|cyclistic|ontario-liberal|certifications)$/;
   location.replace('./' + (kept.test(location.hash) ? location.hash : '#projects'));
 </script>
 <meta http-equiv="refresh" content="0; url=./#projects">
