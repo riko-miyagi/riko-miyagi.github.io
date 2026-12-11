@@ -6,7 +6,12 @@
 <title>Riko Miyagi: Energy data analyst</title>
 <meta name="description" content="Energy data analyst and University of Waterloo student, open to co-ops and internships of any term or length. Co-op experience at Ecobee and Parity.">
 <link rel="canonical" href="https://riko-miyagi.github.io/">
+<link rel="alternate" hreflang="en" href="https://riko-miyagi.github.io/">
+<link rel="alternate" hreflang="ja" href="https://riko-miyagi.github.io/ja/">
+<link rel="alternate" hreflang="x-default" href="https://riko-miyagi.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:site_name" content="Riko Miyagi">
 <meta property="og:title" content="Riko Miyagi: Energy data analyst">
 <meta property="og:description" content="Co-op experience at Ecobee and Parity, and projects ranging from energy models to databases and maps. Open to co-ops and internships of any term or length.">
@@ -30,6 +35,7 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Riko Miyagi",
+  "alternateName": "宮城利光",
   "description": "Energy data analyst and Geospatial Data Science (Co-op) student at the University of Waterloo",
   "url": "https://riko-miyagi.github.io/",
   "email": "mailto:rmiyagi@uwaterloo.ca",
@@ -54,17 +60,26 @@
         <li class="nav-resume"><a href="resume.pdf">Résumé</a></li>
       </ul>
     </nav>
+    <a class="lang-switch" href="ja/" hreflang="ja"><span lang="ja">日本語</span><span class="visually-hidden"> (Japanese)</span></a>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
-      <div class="hero-main">
-        <h1 id="hero-title" translate="no">Riko Miyagi</h1>
+      <div class="hero-title">
+        <div class="hero-name">
+          <h1 id="hero-title" translate="no">Riko Miyagi</h1>
+          <p class="name-kanji" lang="ja" translate="no">宮城利光</p>
+        </div>
         <p class="hero-role">Energy data analyst</p>
-        <p class="lede">I like turning messy data into clear answers. Over two <span class="nowrap">co-op</span> terms at Ecobee and Parity, and in my own projects, I’ve used SQL, Python, R and Tableau for work ranging from reporting and dashboards to interactive models and maps. I’m keen to bring that to a wide range of teams and industries.</p>
-        <p class="availability">Open to <span class="nowrap">co-ops</span> and internships of any term or length.</p>
+      </div>
+      <figure class="hero-portrait">
+        <img src="assets/headshot.jpg" width="900" height="924" fetchpriority="high" alt="Riko Miyagi smiling on a mountain ridge in the Dolomites.">
+      </figure>
+      <div class="hero-body">
+        <p class="hero-study">Geospatial Data Science <span class="nowrap">(Co-op)</span> student at the University of Waterloo</p>
+        <p class="lede">I’m interested in how we produce and use energy, and I like turning messy data into clear answers. I’ve spent two <span class="nowrap">co-op</span> terms working with energy data at Ecobee and Parity, and my goal is to build a career in data and energy. I’m based in the Greater Toronto Area.</p>
         <ul class="hero-actions" role="list">
           <li><a class="button" href="resume.pdf">Résumé (PDF)</a></li>
           <li><a class="email" href="mailto:rmiyagi@uwaterloo.ca">rmiyagi@uwaterloo.ca</a></li>
@@ -72,10 +87,6 @@
           <li><a href="https://github.com/riko-miyagi">GitHub</a></li>
         </ul>
       </div>
-      <dl class="hero-facts">
-        <div><dt>Studying</dt><dd>Geospatial Data Science <span class="nowrap">(Co-op)</span>, University of Waterloo, expected 2029</dd></div>
-        <div><dt>Based in</dt><dd>Greater Toronto Area</dd></div>
-      </dl>
     </div>
   </section>
 
@@ -83,7 +94,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
-        <p>Energy models, dashboards and databases built on public data. Most of them run in the browser.</p>
+        <p>Energy models, databases and analysis built on public data. The first two run in your browser.</p>
       </div>
 
       <ol class="projects" role="list">
@@ -218,26 +229,6 @@
         </li>
 
         <li>
-          <article class="project" id="fukushima" aria-labelledby="p-fukushima">
-            <header class="project-head">
-              <h3 id="p-fukushima">Japan’s Post-Fukushima Energy Transition</h3>
-              <p class="project-meta"><time datetime="2026-09">September 2026</time></p>
-            </header>
-            <figure class="project-media">
-              <img src="assets/work-fukushima.jpg" width="1120" height="700" loading="lazy" alt="The Tableau dashboard: Japan’s electricity generation by source as a stacked area chart, 2000 to 2024, with nuclear falling away after 2011.">
-            </figure>
-            <p class="project-summary">An interactive Tableau dashboard of how Japan’s electricity generation shifted between fuels after the 2011 Fukushima accident, viewable as generation or as share of the mix.</p>
-            <dl class="sheet">
-              <div><dt>Data</dt><dd>U.S. EIA international energy data for Japan, 2000–2024</dd></div>
-              <div><dt>Method</dt><dd>Calculated fields, parameters and interactive filters, with a toggle between TWh and percentage share</dd></div>
-              <div class="result"><dt>Result</dt><dd>Nuclear’s average share of generation fell from 26% before Fukushima to 3.7% after, while non-hydro renewable generation grew 4.6&nbsp;times between 2011 and 2024</dd></div>
-              <div><dt>Built with</dt><dd>Tableau</dd></div>
-            </dl>
-            <p class="links"><a href="https://public.tableau.com/views/JapanPostFukushimaEnergyTransition/Dashboard1">Open the dashboard on Tableau Public</a></p>
-          </article>
-        </li>
-
-        <li>
           <article class="project" id="ontario-demand" aria-labelledby="p-demand">
             <header class="project-head">
               <h3 id="p-demand">Ontario Electricity Demand Analysis</h3>
@@ -261,6 +252,10 @@
       <div class="subsection">
         <h3 class="subsection-title">Other projects</h3>
         <ul class="compact" role="list">
+          <li id="fukushima">
+            <p class="compact-head"><span><b>Japan’s Post-Fukushima Energy Transition</b></span> <span class="when">Sep 2026</span></p>
+            <p>Tableau dashboard of how Japan’s electricity generation shifted between fuels after the 2011 accident, viewable in TWh or as share of the mix. Nuclear’s average share of generation fell from 26% before Fukushima to 3.7% after. <a href="https://public.tableau.com/views/JapanPostFukushimaEnergyTransition/Dashboard1">Dashboard (Tableau Public)</a></p>
+          </li>
           <li id="wind-farm">
             <p class="compact-head"><span><b>Wind Farm Suitability Analysis</b>, Huron County, Ontario</span> <span class="when">Apr 2026</span></p>
             <p>Weighted overlay of land use, setback distances, wind speed and ecological sensitivity to rank sites for wind farms, in ArcGIS Pro. <a href="https://drive.google.com/file/d/1iPV9GKIfwLjmsB7lo4iYezLQt0z7GNTS/view">Report (PDF)</a></p>
@@ -413,9 +408,6 @@
       </div>
 
       <div class="about">
-        <figure class="about-portrait">
-          <img src="assets/headshot.jpg" width="900" height="924" loading="lazy" alt="Riko Miyagi smiling on a mountain ridge in the Dolomites.">
-        </figure>
         <div class="about-body">
           <p>I’m Japanese-Canadian, speak Japanese at home, and plan to return to Japan after graduation. I’ve practiced karate since I was three, hold a second-degree black belt (Nidan) in <span class="nowrap">Goju-ryu</span> and now help coach at my dojo. I also love getting out into the mountains whenever I can.</p>
           <div class="photos">
@@ -426,6 +418,14 @@
             <figure style="--ar:1.35">
               <img src="assets/hike-2.jpg" width="1000" height="741" loading="lazy" alt="Three huge rock towers wrapped in cloud, with a hiker sitting on a boulder in front.">
               <figcaption>Hiking: the Dolomites, Italy</figcaption>
+            </figure>
+            <figure style="--ar:0.7355">
+              <img src="assets/hike-4.jpg" width="809" height="1100" loading="lazy" alt="Three hikers standing beside a metal summit cross on a rocky peak.">
+              <figcaption>Summit day with friends</figcaption>
+            </figure>
+            <figure style="--ar:0.7491">
+              <img src="assets/hike-3.jpg" width="824" height="1100" loading="lazy" alt="A green valley seen from a high trail, with pink wildflowers in the foreground.">
+              <figcaption>Wildflowers above the valley</figcaption>
             </figure>
           </div>
         </div>

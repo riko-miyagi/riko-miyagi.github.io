@@ -1,5 +1,6 @@
-// Two small enhancements; the page works fully without them.
-// 1. The header nav marks the section currently in view.
+// Small enhancements; the page works fully without them.
+// 1. The header nav marks the section currently in view, and the language switch opens
+//    that same section in the other language.
 // 2. The grid carbon chart gets a crosshair and tooltip, read from its own data table.
 (() => {
   'use strict';
@@ -11,18 +12,36 @@
     return el;
   };
 
+  // The chart's spoken and tooltip text, in the page's language.
+  const TEXT = document.documentElement.lang === 'ja'
+    ? {
+      label: '年別の電力のCO2排出係数',
+      year: (y) => `${y}年`,
+      values: (y, list) => `${y}年：${list.join('、')}（発電量1キロワット時あたりのグラム数）`,
+    }
+    : {
+      label: 'Grid carbon intensity by year',
+      year: (y) => String(y),
+      values: (y, list) => `${y}: ${list.join(', ')} grams per kilowatt-hour`,
+    };
+
   /* Nav: aria-current on the link for the section crossing the middle of the viewport.
      Every section is watched, so one without a nav link (Skills) clears the mark. */
   const links = [...document.querySelectorAll('.site-nav a[href^="#"]')];
   const linkFor = new Map(links.map((a) => [a.hash.slice(1), a]));
   const watched = [...document.querySelectorAll('main > section[id]')];
-  if ('IntersectionObserver' in window && links.length && watched.length) {
+  const swap = document.querySelector('.lang-switch');
+  const swapBase = swap ? swap.getAttribute('href').split('#')[0] : '';
+  if ('IntersectionObserver' in window && watched.length) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
+        const id = entry.target.id;
         links.forEach((a) => a.removeAttribute('aria-current'));
-        const link = linkFor.get(entry.target.id);
+        const link = linkFor.get(id);
         if (link) link.setAttribute('aria-current', 'true');
+        // Both pages share section ids, so switching language keeps the reader's place.
+        if (swap) swap.setAttribute('href', id === 'top' ? swapBase : `${swapBase}#${id}`);
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     watched.forEach((el) => observer.observe(el));
@@ -73,9 +92,9 @@
     const announce = (i) => {
       const row = rows[i];
       plot.setAttribute('aria-valuenow', String(row.year));
-      plot.setAttribute('aria-valuetext', `${row.year}: ${ranked(row).map((k) => `${series[k].name} ${fmt(row.values[k])}`).join(', ')} grams per kilowatt-hour`);
+      plot.setAttribute('aria-valuetext', TEXT.values(row.year, ranked(row).map((k) => `${series[k].name} ${fmt(row.values[k])}`)));
     };
-    Object.entries({ role: 'slider', tabindex: 0, 'aria-label': 'Grid carbon intensity by year', 'aria-orientation': 'horizontal', 'aria-valuemin': y0, 'aria-valuemax': y1 })
+    Object.entries({ role: 'slider', tabindex: 0, 'aria-label': TEXT.label, 'aria-orientation': 'horizontal', 'aria-valuemin': y0, 'aria-valuemax': y1 })
       .forEach(([name, value]) => plot.setAttribute(name, String(value)));
     announce(current);
 
@@ -97,7 +116,7 @@
         tr.insertCell().append(make('i', series[k].key), series[k].name);
         tr.insertCell().textContent = fmt(row.values[k]);
       });
-      tip.replaceChildren(make('strong', '', String(row.year)), values);
+      tip.replaceChildren(make('strong', '', TEXT.year(row.year)), values);
 
       const c = chart.getBoundingClientRect(), p = plot.getBoundingClientRect();
       placeBeside(tip, chart, p.left - c.left + (x / 100) * p.width, p.top - c.top + p.height * 0.5, p.top - c.top);

@@ -45,6 +45,8 @@
   --focus: var(--r4);
 
   --font: "Libre Franklin", "Libre Franklin Fallback", "Segoe UI", system-ui, sans-serif;
+  /* Kana and kanji: Hiragino on Apple devices, otherwise Noto Sans JP (the Japanese page loads it). */
+  --font-ja: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
   --regular: 400;
   --medium: 560;
   --bold: 650;
@@ -189,6 +191,7 @@ a {
 }
 
 .wordmark {
+  margin-right: auto;
   padding-block: var(--space-2xs);
   font-size: 1.0625rem;
   font-weight: var(--bold);
@@ -211,6 +214,30 @@ a {
 }
 .site-nav a[aria-current="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--r4); }
 
+/* English / 日本語 switch. The ::after stretches the tap area past the pill's edges. */
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: var(--medium);
+  line-height: 1;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.lang-switch::after { content: ""; position: absolute; inset: -0.25rem; }
+.lang-switch:focus-visible { border-radius: 999px; }
+/* Japanese on the English pages (the switch, the 404 note); the Japanese page sets its own font below. */
+:root:not(:lang(ja)) [lang="ja"] { font-family: "Libre Franklin", "Libre Franklin Fallback", var(--font-ja); }
+:root:not(:lang(ja)) p[lang="ja"] { line-height: 1.8; line-break: strict; }
+:root:not(:lang(ja)) [lang="ja"] a { word-break: keep-all; }
+
 /* The header stays in view on wider screens; on phones it scrolls away to save height. */
 @media (min-width: 48rem) {
   .site-header { position: sticky; top: 0; }
@@ -222,15 +249,26 @@ a {
 .hero { padding-block: var(--space-2xl) var(--space-l); }
 .hero + .section { padding-top: var(--space-2xl); }
 
+/* Name and role at the top left with the portrait to their right; the study line, intro
+   and links follow under the name. */
 .hero-grid {
   display: grid;
   grid-template-columns: var(--cols);
   column-gap: var(--col-gap);
-  row-gap: var(--space-xl);
-  align-items: end;
+  align-items: start;
 }
 
-.hero-main { grid-column: 1 / span 8; }
+.hero-title { grid-column: 1 / span 8; grid-row: 1; }
+.hero-body { grid-column: 1 / span 8; grid-row: 2; }
+
+.hero-portrait {
+  grid-column: 9 / -1;
+  grid-row: 1 / span 2;
+  justify-self: end;
+  width: 100%;
+  max-width: 21rem;
+}
+.hero-portrait img { width: 100%; border-radius: var(--radius); background: var(--paper-3); }
 
 .hero h1 {
   font-size: var(--step-5);
@@ -238,24 +276,35 @@ a {
   letter-spacing: -0.03em;
 }
 
-.hero-role {
+/* The name in kanji, small, under the English name. */
+.name-kanji {
   margin-top: var(--space-xs);
+  font-size: var(--step-0);
+  font-weight: var(--medium);
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+}
+
+.hero-role {
+  margin-top: var(--space-s);
   font-size: var(--step-3);
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--ink-2);
 }
 
-.lede {
-  max-width: 36em;
-  margin-top: var(--space-l);
-  font-size: var(--step-1);
-  line-height: 1.5;
+.hero-study {
+  margin-top: var(--space-m);
+  font-weight: var(--medium);
+  color: var(--ink-2);
 }
 
-.availability {
+.lede {
+  max-width: 36em;
   margin-top: var(--space-m);
-  font-weight: var(--bold);
+  font-size: var(--step-1);
+  line-height: 1.5;
 }
 
 .hero-actions {
@@ -279,14 +328,6 @@ a {
   transition: background-color 0.2s var(--ease), transform 0.12s var(--ease);
 }
 .button:active { transform: scale(0.97); }
-
-.hero-facts {
-  grid-column: 9 / -1;
-  border-top: 1px solid var(--line-2);
-}
-.hero-facts > div { padding-block: var(--space-xs); border-bottom: 1px solid var(--line); }
-.hero-facts dt { font-size: var(--step--1); color: var(--ink-3); }
-.hero-facts dd { margin-top: 0.125rem; line-height: 1.45; }
 
 /* ---------- Sections ---------- */
 
@@ -436,10 +477,7 @@ a {
 
 /* ---------- About ---------- */
 
-.about { row-gap: var(--space-l); align-items: start; }
-.about-portrait { grid-column: 1 / span 3; }
-.about-portrait img { width: 100%; border-radius: var(--radius); }
-.about-body { grid-column: 4 / -1; }
+.about-body { grid-column: 1 / -1; }
 .about-body > p { max-width: 62ch; font-size: var(--step-1); line-height: 1.55; }
 
 .photos { display: flex; gap: var(--space-xs); margin-top: var(--space-l); }
@@ -663,6 +701,7 @@ details[open] summary::before { transform: rotate(45deg); }
   a:hover { color: var(--r5); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
   .skip-link:hover, .button:hover { color: var(--paper); }
   .wordmark:hover { color: var(--ink); }
+  .lang-switch:hover { color: var(--ink); border-color: var(--ink-3); background: var(--paper-2); }
   .site-nav a:hover { color: var(--ink); box-shadow: inset 0 -2px 0 var(--line-2); }
   .site-nav a[aria-current="true"]:hover { box-shadow: inset 0 -2px 0 var(--r4); }
   .button:hover { background: var(--ink); }
@@ -674,17 +713,17 @@ details[open] summary::before { transform: rotate(45deg); }
 /* ---------- Responsive ---------- */
 
 @media (max-width: 60rem) {
-  .hero-main, .hero-facts { grid-column: 1 / -1; }
-  .hero-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); }
+  /* The portrait stays beside the name; the intro takes the full width under both. */
+  .hero-title { align-self: center; }
+  .hero-portrait { grid-row: 1; }
+  .hero-body { grid-column: 1 / -1; }
 
   .entry-meta, .entry-body,
   .subsection-title, .compact,
-  .skills dt, .skills dd,
-  .about-portrait, .about-body { grid-column: 1 / -1; }
+  .skills dt, .skills dd { grid-column: 1 / -1; }
 
   .entry-meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-s); margin-bottom: var(--space-2xs); padding-top: 0; }
   .skills dd { margin-top: var(--space-3xs); }
-  .about-portrait { max-width: 18rem; }
 
   .project { display: flex; flex-direction: column; gap: var(--space-m); }
   .project-summary, .project .links, .sheet { margin-top: 0; }
@@ -695,12 +734,24 @@ details[open] summary::before { transform: rotate(45deg); }
 /* 47.99rem, not 48rem, so a 768px screen (iPad portrait) gets the tablet layout only,
    not this and the sticky header at once. */
 @media (max-width: 47.99rem) {
+  /* Two rows: the name and the language switch, then the section links. */
+  .site-header .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-s); }
+  .wordmark { justify-self: start; }
+  .lang-switch { grid-column: 2; grid-row: 1; }
+  .site-nav { grid-column: 1 / -1; grid-row: 2; }
   .site-nav ul { gap: 0 var(--space-s); }
   /* The header scrolls away on phones and the hero's Résumé button sits just below it,
      so the nav drops its Résumé link to stay on one line. */
   .nav-resume { display: none; }
 
-  .hero-facts { grid-template-columns: minmax(0, 1fr); }
+  /* A smaller portrait still sits to the right of the name; the role and everything after
+     it run the full width underneath, so the role never squeezes into the name's column. */
+  .hero-grid { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-s); }
+  .hero-title { display: contents; }
+  .hero-name { grid-column: 1; grid-row: 1; align-self: center; }
+  .hero-portrait { grid-column: 2; grid-row: 1; width: clamp(6rem, 30vw, 9rem); }
+  .hero-role { grid-column: 1 / -1; grid-row: 2; }
+  .hero-body { grid-row: 3; }
 
   /* Datasheet becomes label-and-value rows. */
   .sheet { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding-top: 0; }
@@ -747,6 +798,48 @@ details[open] summary::before { transform: rotate(45deg); }
   .event-more { display: none; }
 }
 
+/* ---------- Japanese page ---------- */
+
+/* Latin text stays in Libre Franklin; kana and kanji fall through to --font-ja. Japanese
+   gets looser leading than English, no negative tracking, strict line-break rules, a
+   little space between Japanese and Latin text, and headings that break only between
+   phrases instead of mid-word. */
+:root:lang(ja) { --font: "Libre Franklin", "Libre Franklin Fallback", var(--font-ja); }
+:root:lang(ja) body { line-height: 1.8; line-break: strict; text-autospace: normal; }
+
+:root:lang(ja) :is(h2, h3, .hero-role, .footer-title) {
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  font-feature-settings: "palt";
+}
+/* Longer paragraphs keep ordinary Japanese breaking (any character, with kinsoku rules);
+   link labels stay whole. The intro breaks by phrase only where its lines are long enough
+   not to turn ragged. */
+:root:lang(ja) :is(h2, h3, .hero-role, .hero-study, .footer-title, .section-head p, .chart-title, .compact-head, .entry-meta, dt, .skills dd, .sheet dd, figcaption) {
+  word-break: auto-phrase;
+}
+@media (min-width: 48rem) {
+  :root:lang(ja) .lede { word-break: auto-phrase; }
+}
+:root:lang(ja) :is(.links a, .compact a, .hero-actions a, .footer-links a) { word-break: keep-all; }
+:root:lang(ja) :is(.lede, .about-body > p) { line-height: 1.85; }
+:root:lang(ja) .sheet { line-height: 1.7; }
+:root:lang(ja) .tip { line-height: 1.5; }
+
+/* Japanese country names are wider than the English ones, so the end labels get more room
+   and proportional kana. */
+:root:lang(ja) .chart { --plot-right: 7rem; }
+:root:lang(ja) .end-label { font-feature-settings: "palt"; }
+@media (max-width: 47.99rem) {
+  :root:lang(ja) .chart { --plot-right: 6.25rem; }
+  :root:lang(ja) .end-label { font-size: 0.8125rem; }
+}
+/* The narrowest phones keep the English plot width, so the year ticks don't collide. */
+@media (max-width: 22.5rem) {
+  :root:lang(ja) .chart { --plot-right: 5.5rem; }
+  :root:lang(ja) .end-label { font-size: 0.75rem; }
+}
+
 /* Touch screens: taller tap targets for the hero's text links. */
 @media (pointer: coarse) {
   .hero-actions { row-gap: 0; }
@@ -769,7 +862,7 @@ details[open] summary::before { transform: rotate(45deg); }
 
 @media print {
   @page { margin: 1.5cm; }
-  .site-header, .skip-link, .tip, details summary, .button { display: none; }
+  .site-header, .skip-link, .tip, details summary, .button, .hero-actions li:has(> .button) { display: none; }
   .section { padding-block: var(--space-xl) 0; }
 
   /* Keep headings with what follows, and figures and rows whole, but let long blocks
