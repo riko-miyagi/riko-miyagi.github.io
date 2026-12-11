@@ -731,6 +731,22 @@ details[open] summary::before { transform: rotate(45deg); }
   .sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-s); }
 }
 
+/* Below 64rem, five photos in one row would shrink to thumbnails, so they become a
+   swipeable strip. Sizing the photos to the screen's width keeps part of the next one in
+   view at every tablet width, so the strip reads as more to swipe. */
+@media (max-width: 63.99rem) {
+  .photos {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    padding-bottom: var(--space-2xs);
+  }
+  .photos figure { flex: none; width: calc(var(--ar) * min(52vh, 34vw)); scroll-snap-align: start; }
+}
+
 /* 47.99rem, not 48rem, so a 768px screen (iPad portrait) gets the tablet layout only,
    not this and the sticky header at once. */
 @media (max-width: 47.99rem) {
@@ -776,18 +792,12 @@ details[open] summary::before { transform: rotate(45deg); }
     height: max(9.5rem, (100cqw - var(--plot-left) - var(--plot-right)) * 0.75);
   }
   .tick-x.minor { display: none; }
+}
 
-  /* Photos become a swipeable strip. */
-  .photos {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    scroll-padding-inline: var(--gutter);
-    padding-bottom: var(--space-2xs);
-  }
-  .photos figure { flex: none; width: calc(var(--ar) * min(52vh, 20rem)); scroll-snap-align: start; }
+/* Phones in portrait: taller strip photos, capped by the screen's width so the next one
+   still peeks in. */
+@media (max-width: 44.99rem) {
+  .photos figure { width: calc(var(--ar) * min(52vh, 20rem, 80vw)); }
 }
 
 /* The narrowest phones (up to 360px): the nav fits on one line, and the event label
