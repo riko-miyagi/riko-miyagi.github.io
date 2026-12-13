@@ -84,7 +84,6 @@
           <li><a class="button" href="resume.pdf">Résumé (PDF)</a></li>
           <li><a class="email" href="mailto:rmiyagi@uwaterloo.ca">rmiyagi@uwaterloo.ca</a></li>
           <li><a href="https://www.linkedin.com/in/rikomiyagi">LinkedIn</a></li>
-          <li><a href="https://github.com/riko-miyagi">GitHub</a></li>
         </ul>
       </div>
     </div>
@@ -94,50 +93,10 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
-        <p>Energy models, databases and analysis built on public data. The first two run in your browser.</p>
+        <p>Energy models, databases and analysis built on public data. The simulator and the thermostat calculator run in your browser.</p>
       </div>
 
       <ol class="projects" role="list">
-        <li>
-          <article class="project" id="japan-energy-futures" aria-labelledby="p-simulator">
-            <header class="project-head">
-              <h3 id="p-simulator">Japan Energy Futures Simulator</h3>
-              <p class="project-meta"><time datetime="2026-10">October 2026</time></p>
-            </header>
-            <figure class="project-media">
-              <img src="assets/work-simulator.jpg" width="1120" height="558" alt="The simulator: scenario presets and sliders for target year and nuclear restarts beside a stacked area chart of Japan’s electricity generation by fuel, 2000 to 2030.">
-            </figure>
-            <p class="project-summary">An interactive model of Japan’s electricity mix and grid carbon intensity to 2040. Three levers (nuclear restarts, renewable growth and coal phase-down) recalculate the projection live, and any scenario can be shared as a link or exported as CSV.</p>
-            <dl class="sheet">
-              <div><dt>Data</dt><dd>U.S. EIA generation by fuel, 2000–2024; Ember carbon intensity for validation</dd></div>
-              <div><dt>Method</dt><dd>Natural gas balances flat demand; lifecycle emission factors by fuel; tracks dependence on imported fuel</dd></div>
-              <div class="result"><dt>Result</dt><dd>Matches Japan’s actual 2000–2024 carbon intensity with R²&nbsp;=&nbsp;0.978 and a mean absolute percentage error of 1.4%</dd></div>
-              <div><dt>Built with</dt><dd>JavaScript, Chart.js</dd></div>
-            </dl>
-            <p class="links"><a href="https://riko-miyagi.github.io/japan-energy-futures-simulator/">Open the simulator</a> <a href="https://github.com/riko-miyagi/japan-energy-futures-simulator">Code on GitHub<span class="visually-hidden">: Japan Energy Futures Simulator</span></a></p>
-          </article>
-        </li>
-
-        <li>
-          <article class="project" id="smart-thermostat" aria-labelledby="p-thermostat">
-            <header class="project-head">
-              <h3 id="p-thermostat">Smart Thermostat Savings Calculator</h3>
-              <p class="project-meta"><time datetime="2026-10">October 2026</time></p>
-            </header>
-            <figure class="project-media">
-              <img src="assets/work-thermostat.jpg" width="1120" height="563" loading="lazy" alt="The calculator’s results: an estimated $155 a year saved with a smart thermostat, $121 on heating and $34 on cooling.">
-            </figure>
-            <p class="project-summary">Estimates what a smart thermostat would save a Canadian household on heating and cooling, in dollars, emissions and payback time, from plain-language questions about the home and its routine.</p>
-            <dl class="sheet">
-              <div><dt>Data</dt><dd>Degree days for about 40 cities in every province and territory; provincial utility rates and grid carbon intensity</dd></div>
-              <div><dt>Method</dt><dd>Degree-day model scaled by home size, insulation and heating system, with the U.S. Department of Energy’s temperature-setback rule</dd></div>
-              <div class="result"><dt>Result</dt><dd>Savings of up to 28% in dollars and emissions, plus a payback period; logic validated against test cases before release</dd></div>
-              <div><dt>Built with</dt><dd>JavaScript, no libraries</dd></div>
-            </dl>
-            <p class="links"><a href="https://riko-miyagi.github.io/smart-thermostat-savings-calculator/">Open the calculator</a> <a href="https://github.com/riko-miyagi/smart-thermostat-savings-calculator">Code on GitHub<span class="visually-hidden">: Smart Thermostat Savings Calculator</span></a></p>
-          </article>
-        </li>
-
         <li>
           <article class="project" id="snow-hydro" aria-labelledby="p-snow">
             <header class="project-head">
@@ -207,6 +166,46 @@
               <div class="result"><dt>Result</dt><dd>Since 1989, snowfall has fallen at 9 of 10 stations, by a median 9.3% per decade. In Niigata, a winter’s deepest snow predicts spring river flow (r&nbsp;=&nbsp;0.68–0.90) and spring hydro generation (r&nbsp;=&nbsp;0.72)</dd></div>
               <div><dt>Built with</dt><dd>Python, pandas, NumPy, DuckDB, SQL, GitHub Actions</dd></div>
             </dl>
+          </article>
+        </li>
+
+        <li>
+          <article class="project" id="japan-energy-futures" aria-labelledby="p-simulator">
+            <header class="project-head">
+              <h3 id="p-simulator">Japan Energy Futures Simulator</h3>
+              <p class="project-meta"><time datetime="2026-10">October 2026</time></p>
+            </header>
+            <figure class="project-media">
+              <img src="assets/work-simulator.jpg" width="1120" height="558" alt="The simulator: scenario presets and sliders for target year and nuclear restarts beside a stacked area chart of Japan’s electricity generation by fuel, 2000 to 2030.">
+            </figure>
+            <p class="project-summary">An interactive model of Japan’s electricity mix and grid carbon intensity to 2040. Three levers (nuclear restarts, renewable growth and coal phase-down) recalculate the projection live, and any scenario can be shared as a link or exported as CSV.</p>
+            <dl class="sheet">
+              <div><dt>Data</dt><dd>U.S. EIA generation by fuel, 2000–2024; Ember carbon intensity for validation</dd></div>
+              <div><dt>Method</dt><dd>Natural gas balances flat demand; lifecycle emission factors by fuel; tracks dependence on imported fuel</dd></div>
+              <div class="result"><dt>Result</dt><dd>Matches Japan’s actual 2000–2024 carbon intensity with R²&nbsp;=&nbsp;0.978 and a mean absolute percentage error of 1.4%</dd></div>
+              <div><dt>Built with</dt><dd>JavaScript, Chart.js</dd></div>
+            </dl>
+            <p class="links"><a href="https://riko-miyagi.github.io/japan-energy-futures-simulator/">Open the simulator</a> <a href="https://github.com/riko-miyagi/japan-energy-futures-simulator">Code on GitHub<span class="visually-hidden">: Japan Energy Futures Simulator</span></a></p>
+          </article>
+        </li>
+
+        <li>
+          <article class="project" id="smart-thermostat" aria-labelledby="p-thermostat">
+            <header class="project-head">
+              <h3 id="p-thermostat">Smart Thermostat Savings Calculator</h3>
+              <p class="project-meta"><time datetime="2026-10">October 2026</time></p>
+            </header>
+            <figure class="project-media">
+              <img src="assets/work-thermostat.jpg" width="1120" height="563" loading="lazy" alt="The calculator’s results: an estimated $155 a year saved with a smart thermostat, $121 on heating and $34 on cooling.">
+            </figure>
+            <p class="project-summary">Estimates what a smart thermostat would save a Canadian household on heating and cooling, in dollars, emissions and payback time, from plain-language questions about the home and its routine.</p>
+            <dl class="sheet">
+              <div><dt>Data</dt><dd>Degree days for about 40 cities in every province and territory; provincial utility rates and grid carbon intensity</dd></div>
+              <div><dt>Method</dt><dd>Degree-day model scaled by home size, insulation and heating system, with the U.S. Department of Energy’s temperature-setback rule</dd></div>
+              <div class="result"><dt>Result</dt><dd>Savings of up to 28% in dollars and emissions, plus a payback period; logic validated against test cases before release</dd></div>
+              <div><dt>Built with</dt><dd>JavaScript, no libraries</dd></div>
+            </dl>
+            <p class="links"><a href="https://riko-miyagi.github.io/smart-thermostat-savings-calculator/">Open the calculator</a> <a href="https://github.com/riko-miyagi/smart-thermostat-savings-calculator">Code on GitHub<span class="visually-hidden">: Smart Thermostat Savings Calculator</span></a></p>
           </article>
         </li>
 

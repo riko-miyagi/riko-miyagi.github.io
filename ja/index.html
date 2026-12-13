@@ -84,7 +84,6 @@
           <li><a class="button" href="../resume.pdf">英文履歴書（PDF）</a></li>
           <li><a class="email" href="mailto:rmiyagi@uwaterloo.ca">rmiyagi@uwaterloo.ca</a></li>
           <li><a href="https://www.linkedin.com/in/rikomiyagi">LinkedIn</a></li>
-          <li><a href="https://github.com/riko-miyagi">GitHub</a></li>
         </ul>
       </div>
     </div>
@@ -94,50 +93,10 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="projects-title">プロジェクト</h2>
-        <p>公開データをもとにしたエネルギーモデルやデータベース、分析を紹介します。最初の2つはブラウザでそのまま試せます。リンク先のサイトや資料はすべて英語です。</p>
+        <p>公開データをもとにしたエネルギーモデルやデータベース、分析を紹介します。シミュレーターと節約額計算ツールは、ブラウザでそのまま試せます。リンク先のサイトや資料はすべて英語です。</p>
       </div>
 
       <ol class="projects" role="list">
-        <li>
-          <article class="project" id="japan-energy-futures" aria-labelledby="p-simulator">
-            <header class="project-head">
-              <h3 id="p-simulator">日本のエネルギー将来シナリオ・シミュレーター</h3>
-              <p class="project-meta"><time datetime="2026-10">2026年10月</time></p>
-            </header>
-            <figure class="project-media">
-              <img src="../assets/work-simulator.jpg" width="1120" height="558" alt="シミュレーターの画面。シナリオのプリセットと、目標年・原発再稼働のスライダーの横に、2000〜2030年の日本の燃料別発電量を示す積み上げ面グラフがある。">
-            </figure>
-            <p class="project-summary">2040年までの日本の電源構成と電力のCO<sub>2</sub>排出係数を試算できる、インタラクティブなモデルです。原発の再稼働、再エネの拡大、石炭火力の段階的削減という3つの条件を変えると、見通しがその場で再計算されます。シナリオはリンクで共有したり、CSVで書き出したりできます。</p>
-            <dl class="sheet">
-              <div><dt>データ</dt><dd>米国エネルギー情報局（EIA）の燃料別発電量（2000〜2024年）。検証にはEmberの排出係数を使用</dd></div>
-              <div><dt>手法</dt><dd>需要を横ばいとし、過不足は天然ガスで調整。燃料別のライフサイクル排出係数を用い、輸入燃料への依存度も算出</dd></div>
-              <div class="result"><dt>結果</dt><dd>2000〜2024年の日本の排出係数の実績値を、R²&nbsp;=&nbsp;0.978、平均絶対パーセント誤差（MAPE）1.4%で再現</dd></div>
-              <div><dt>使用技術</dt><dd>JavaScript、Chart.js</dd></div>
-            </dl>
-            <p class="links"><a href="https://riko-miyagi.github.io/japan-energy-futures-simulator/">シミュレーターを開く</a> <a href="https://github.com/riko-miyagi/japan-energy-futures-simulator">GitHubでコードを見る<span class="visually-hidden">：日本のエネルギー将来シナリオ・シミュレーター</span></a></p>
-          </article>
-        </li>
-
-        <li>
-          <article class="project" id="smart-thermostat" aria-labelledby="p-thermostat">
-            <header class="project-head">
-              <h3 id="p-thermostat">スマートサーモスタット節約額計算ツール</h3>
-              <p class="project-meta"><time datetime="2026-10">2026年10月</time></p>
-            </header>
-            <figure class="project-media">
-              <img src="../assets/work-thermostat.jpg" width="1120" height="563" loading="lazy" alt="計算結果の画面。スマートサーモスタットによる節約額は年間約155カナダドル（暖房121ドル、冷房34ドル）と表示されている。">
-            </figure>
-            <p class="project-summary">住まいや暮らし方についての簡単な質問に答えるだけで、カナダの家庭がスマートサーモスタットを使った場合の冷暖房の節約効果を、金額、CO<sub>2</sub>削減量、投資回収期間で試算します。</p>
-            <dl class="sheet">
-              <div><dt>データ</dt><dd>全州・準州の約40都市のデグリーデー（度日）、州ごとの電気・ガス料金と電力のCO<sub>2</sub>排出係数</dd></div>
-              <div><dt>手法</dt><dd>住宅の広さ・断熱性能・暖房設備で補正したデグリーデーモデル。米国エネルギー省のセットバック（不在時や就寝時に冷暖房の設定温度を緩める）の目安を適用</dd></div>
-              <div class="result"><dt>結果</dt><dd>金額・排出量ともに最大28%の削減効果と投資回収期間を算出。公開前にテストケースで計算ロジックを検証</dd></div>
-              <div><dt>使用技術</dt><dd>JavaScript（ライブラリ不使用）</dd></div>
-            </dl>
-            <p class="links"><a href="https://riko-miyagi.github.io/smart-thermostat-savings-calculator/">計算ツールを開く</a> <a href="https://github.com/riko-miyagi/smart-thermostat-savings-calculator">GitHubでコードを見る<span class="visually-hidden">：スマートサーモスタット節約額計算ツール</span></a></p>
-          </article>
-        </li>
-
         <li>
           <article class="project" id="snow-hydro" aria-labelledby="p-snow">
             <header class="project-head">
@@ -207,6 +166,46 @@
               <div class="result"><dt>結果</dt><dd>1989年以降、10地点中9地点で降雪量が減少（中央値で10年あたり9.3%）。新潟県では、冬の最深積雪が多いほど、春の河川流量（r&nbsp;=&nbsp;0.68〜0.90）や<span class="nowrap">水力発電量</span>（r&nbsp;=&nbsp;0.72）も多い傾向</dd></div>
               <div><dt>使用技術</dt><dd>Python、pandas、NumPy、DuckDB、SQL、GitHub Actions</dd></div>
             </dl>
+          </article>
+        </li>
+
+        <li>
+          <article class="project" id="japan-energy-futures" aria-labelledby="p-simulator">
+            <header class="project-head">
+              <h3 id="p-simulator">日本のエネルギー将来シナリオ・シミュレーター</h3>
+              <p class="project-meta"><time datetime="2026-10">2026年10月</time></p>
+            </header>
+            <figure class="project-media">
+              <img src="../assets/work-simulator.jpg" width="1120" height="558" alt="シミュレーターの画面。シナリオのプリセットと、目標年・原発再稼働のスライダーの横に、2000〜2030年の日本の燃料別発電量を示す積み上げ面グラフがある。">
+            </figure>
+            <p class="project-summary">2040年までの日本の電源構成と電力のCO<sub>2</sub>排出係数を試算できる、インタラクティブなモデルです。原発の再稼働、再エネの拡大、石炭火力の段階的削減という3つの条件を変えると、見通しがその場で再計算されます。シナリオはリンクで共有したり、CSVで書き出したりできます。</p>
+            <dl class="sheet">
+              <div><dt>データ</dt><dd>米国エネルギー情報局（EIA）の燃料別発電量（2000〜2024年）。検証にはEmberの排出係数を使用</dd></div>
+              <div><dt>手法</dt><dd>需要を横ばいとし、過不足は天然ガスで調整。燃料別のライフサイクル排出係数を用い、輸入燃料への依存度も算出</dd></div>
+              <div class="result"><dt>結果</dt><dd>2000〜2024年の日本の排出係数の実績値を、R²&nbsp;=&nbsp;0.978、平均絶対パーセント誤差（MAPE）1.4%で再現</dd></div>
+              <div><dt>使用技術</dt><dd>JavaScript、Chart.js</dd></div>
+            </dl>
+            <p class="links"><a href="https://riko-miyagi.github.io/japan-energy-futures-simulator/">シミュレーターを開く</a> <a href="https://github.com/riko-miyagi/japan-energy-futures-simulator">GitHubでコードを見る<span class="visually-hidden">：日本のエネルギー将来シナリオ・シミュレーター</span></a></p>
+          </article>
+        </li>
+
+        <li>
+          <article class="project" id="smart-thermostat" aria-labelledby="p-thermostat">
+            <header class="project-head">
+              <h3 id="p-thermostat">スマートサーモスタット節約額計算ツール</h3>
+              <p class="project-meta"><time datetime="2026-10">2026年10月</time></p>
+            </header>
+            <figure class="project-media">
+              <img src="../assets/work-thermostat.jpg" width="1120" height="563" loading="lazy" alt="計算結果の画面。スマートサーモスタットによる節約額は年間約155カナダドル（暖房121ドル、冷房34ドル）と表示されている。">
+            </figure>
+            <p class="project-summary">住まいや暮らし方についての簡単な質問に答えるだけで、カナダの家庭がスマートサーモスタットを使った場合の冷暖房の節約効果を、金額、CO<sub>2</sub>削減量、投資回収期間で試算します。</p>
+            <dl class="sheet">
+              <div><dt>データ</dt><dd>全州・準州の約40都市のデグリーデー（度日）、州ごとの電気・ガス料金と電力のCO<sub>2</sub>排出係数</dd></div>
+              <div><dt>手法</dt><dd>住宅の広さ・断熱性能・暖房設備で補正したデグリーデーモデル。米国エネルギー省のセットバック（不在時や就寝時に冷暖房の設定温度を緩める）の目安を適用</dd></div>
+              <div class="result"><dt>結果</dt><dd>金額・排出量ともに最大28%の削減効果と投資回収期間を算出。公開前にテストケースで計算ロジックを検証</dd></div>
+              <div><dt>使用技術</dt><dd>JavaScript（ライブラリ不使用）</dd></div>
+            </dl>
+            <p class="links"><a href="https://riko-miyagi.github.io/smart-thermostat-savings-calculator/">計算ツールを開く</a> <a href="https://github.com/riko-miyagi/smart-thermostat-savings-calculator">GitHubでコードを見る<span class="visually-hidden">：スマートサーモスタット節約額計算ツール</span></a></p>
           </article>
         </li>
 
