@@ -2,6 +2,7 @@
 // 1. The header nav marks the section currently in view, and the language switch opens
 //    that same section in the other language.
 // 2. The grid carbon chart gets a crosshair and tooltip, read from its own data table.
+// 3. The snow chart's dots get a tooltip, also read from its own data table.
 (() => {
   'use strict';
 
@@ -24,6 +25,25 @@
       year: (y) => String(y),
       values: (y, list) => `${y}: ${list.join(', ')} grams per kilowatt-hour`,
     };
+
+  // The same for the snow chart: one spring at a time.
+  const SNOW = document.documentElement.lang === 'ja'
+    ? {
+      label: '新潟県の冬の積雪と春の水力発電量（年別）',
+      year: (y) => `${y}年の春`,
+      snow: '前の冬の最深積雪', hydro: '3〜5月の水力発電量',
+      snowValue: (v) => `例年の${v}%`, hydroValue: (v) => `${v}GWh`,
+      values: (y, s, h) => `${y}年の春：前の冬の最深積雪は例年の${s}%、3〜5月の水力発電量は${h}GWh`,
+    }
+    : {
+      label: 'Niigata’s winter snow and spring hydro, by year',
+      year: (y) => `Spring ${y}`,
+      snow: 'Deepest snow', hydro: 'Hydro, Mar–May',
+      snowValue: (v) => `${v}% of typical`, hydroValue: (v) => `${v} GWh`,
+      values: (y, s, h) => `Spring ${y}: deepest snow the winter before ${s}% of typical, hydro generation ${h} GWh`,
+    };
+
+  const KEYS = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -5, PageUp: 5, Home: -Infinity, End: Infinity };
 
   /* Nav: aria-current on the link for the section crossing the middle of the viewport.
      Every section is watched, so one without a nav link (Skills) clears the mark. */
@@ -131,7 +151,6 @@
       const f = Math.min(1, Math.max(0, (e.clientX - p.left) / p.width));
       return Math.round(f * (rows.length - 1));
     };
-    const KEYS = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -5, PageUp: 5, Home: -Infinity, End: Infinity };
 
     plot.addEventListener('pointermove', (e) => render(at(e)));
     plot.addEventListener('pointerdown', (e) => render(at(e)));
@@ -145,6 +164,78 @@
       render(Math.min(rows.length - 1, Math.max(0, current + step)));
     });
     // Escape, or a tap anywhere outside the chart, closes the tooltip.
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') clear(); });
+    document.addEventListener('pointerdown', (e) => { if (!chart.contains(e.target)) clear(); });
+  });
+
+  /* Snow chart: pointing near a dot shows that spring, so the pointer only has to be
+     closest, within 24px for a mouse and 40px for a finger. The plot is also a slider over
+     the springs in year order, like the line chart's. */
+  document.querySelectorAll('[data-scatter]').forEach((chart) => {
+    const plot = chart.querySelector('.chart-plot');
+    const tip = chart.querySelector('.tip');
+    const table = chart.querySelector('table');
+    const dots = [...chart.querySelectorAll('.dot')];
+    if (!plot || !tip || !table) return;
+    const rows = [...table.tBodies[0].rows].map((tr) => ({
+      year: +tr.cells[0].textContent,
+      snow: +tr.cells[1].dataset.v,
+      hydro: +tr.cells[2].dataset.v,
+    }));
+    if (!rows.length || rows.length !== dots.length) return;
+    const fmt = (v) => Math.round(v).toLocaleString('en-US');
+    let current = rows.length - 1;
+
+    const announce = (i) => {
+      const row = rows[i];
+      plot.setAttribute('aria-valuenow', String(row.year));
+      plot.setAttribute('aria-valuetext', SNOW.values(row.year, fmt(row.snow), fmt(row.hydro)));
+    };
+    Object.entries({ role: 'slider', tabindex: 0, 'aria-label': SNOW.label, 'aria-orientation': 'horizontal', 'aria-valuemin': rows[0].year, 'aria-valuemax': rows.at(-1).year })
+      .forEach(([name, value]) => plot.setAttribute(name, String(value)));
+    announce(current);
+
+    const render = (i) => {
+      current = i;
+      const row = rows[i];
+      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+      const values = make('table');
+      [[SNOW.snow, SNOW.snowValue(fmt(row.snow))], [SNOW.hydro, SNOW.hydroValue(fmt(row.hydro))]].forEach(([name, value]) => {
+        const tr = values.insertRow();
+        tr.insertCell().textContent = name;
+        tr.insertCell().textContent = value;
+      });
+      tip.replaceChildren(make('strong', '', SNOW.year(row.year)), values);
+      const c = chart.getBoundingClientRect(), d = dots[i].getBoundingClientRect(), p = plot.getBoundingClientRect();
+      placeBeside(tip, chart, d.left + d.width / 2 - c.left, d.top + d.height / 2 - c.top, p.top - c.top);
+      announce(i);
+    };
+    const clear = () => {
+      dots.forEach((d) => d.classList.remove('is-on'));
+      tip.hidden = true;
+    };
+    const nearest = (e) => {
+      let best = -1, reach = e.pointerType === 'mouse' ? 24 : 40;
+      dots.forEach((d, k) => {
+        const b = d.getBoundingClientRect();
+        const away = Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2));
+        if (away <= reach) { best = k; reach = away; }
+      });
+      return best;
+    };
+    const point = (e) => { const i = nearest(e); if (i >= 0) render(i); else clear(); };
+
+    plot.addEventListener('pointermove', point);
+    plot.addEventListener('pointerdown', point);
+    plot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') clear(); });
+    plot.addEventListener('focus', () => { if (plot.matches(':focus-visible')) render(current); });
+    plot.addEventListener('blur', clear);
+    plot.addEventListener('keydown', (e) => {
+      const step = KEYS[e.key];
+      if (step === undefined) return;
+      e.preventDefault();
+      render(Math.min(rows.length - 1, Math.max(0, current + step)));
+    });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') clear(); });
     document.addEventListener('pointerdown', (e) => { if (!chart.contains(e.target)) clear(); });
   });

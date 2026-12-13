@@ -568,7 +568,7 @@ details[open] summary::before { transform: rotate(45deg); }
 .chart-plot .series.k-1 { stroke: var(--series-1); }
 .chart-plot .series.k-2 { stroke: var(--series-2); }
 
-.tick-y, .tick-x, .end-label, .event-label {
+.tick-y, .tick-x, .end-label, .event-label, .ref-label, .dot-label {
   position: absolute;
   line-height: 1.2;
   white-space: nowrap;
@@ -656,6 +656,43 @@ details[open] summary::before { transform: rotate(45deg); }
 .data-table th:first-child { text-align: left; }
 .data-table thead th { position: sticky; top: 0; background: var(--paper-2); font-weight: var(--bold); color: var(--ink); }
 .data-table tbody th { font-weight: var(--regular); color: var(--ink-2); }
+
+/* Scatter (the snow project): one dot per spring, a straight-line fit and a dashed line at
+   a typical winter. The dots are HTML, so they stay round at any plot size, and the
+   2px paper ring keeps neighbouring dots apart. */
+.chart-scatter .chart-plot { aspect-ratio: 16 / 10; margin-right: 1.5rem; }
+.chart-plot .fit { fill: none; stroke: var(--series-context); stroke-width: 1.5; }
+
+.dot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--series-1);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.dot.is-on { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--series-1); }
+
+.ref-line {
+  position: absolute;
+  top: -0.375rem;
+  bottom: 0;
+  left: var(--x);
+  border-left: 1px dashed var(--ink-3);
+}
+.ref-label { top: -1.75rem; left: var(--x); transform: translateX(-50%); }
+.dot-label { left: var(--x); top: var(--y); color: var(--ink-2); }
+.dot-label.right { transform: translate(0.625rem, -50%); }
+
+.axis-title {
+  margin: 0 1.5rem 0 var(--plot-left);
+  font-size: var(--step--1);
+  text-align: center;
+  color: var(--ink-3);
+}
 
 /* ---------- Footer ---------- */
 
@@ -791,6 +828,12 @@ details[open] summary::before { transform: rotate(45deg); }
     height: 10rem;
     height: max(9.5rem, (100cqw - var(--plot-left) - var(--plot-right)) * 0.75);
   }
+  /* The scatter has no end labels, so its plot keeps more of the width, and more height
+     than the line chart, so the dots in the snowy corner stay apart. */
+  .chart-scatter .chart-plot {
+    aspect-ratio: auto;
+    height: max(11rem, (100cqw - var(--plot-left) - 1.5rem) * 0.75);
+  }
   .tick-x.minor { display: none; }
 }
 
@@ -825,7 +868,7 @@ details[open] summary::before { transform: rotate(45deg); }
 /* Longer paragraphs keep ordinary Japanese breaking (any character, with kinsoku rules);
    link labels stay whole. The intro breaks by phrase only where its lines are long enough
    not to turn ragged. */
-:root:lang(ja) :is(h2, h3, .hero-role, .hero-study, .footer-title, .section-head p, .chart-title, .compact-head, .entry-meta, dt, .skills dd, .sheet dd, figcaption) {
+:root:lang(ja) :is(h2, h3, .hero-role, .hero-study, .footer-title, .section-head p, .chart-title, .axis-title, .compact-head, .entry-meta, dt, .skills dd, .sheet dd, figcaption) {
   word-break: auto-phrase;
 }
 @media (min-width: 48rem) {
@@ -865,7 +908,7 @@ details[open] summary::before { transform: rotate(45deg); }
 /* Windows high contrast replaces backgrounds and drops shadows, which would erase the
    chart's keys and markers and the nav's current-section underline. */
 @media (forced-colors: active) {
-  .chart-legend i, .tip td i, .marker { forced-color-adjust: none; }
+  .chart-legend i, .tip td i, .marker, .dot { forced-color-adjust: none; }
   .crosshair { background: CanvasText; }
   .site-nav a[aria-current="true"] { text-decoration: underline 2px; text-underline-offset: 0.4em; }
 }
