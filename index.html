@@ -21,14 +21,19 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Riko Miyagi, energy data analyst, beside a line chart of grid carbon intensity in Japan and Germany from 2000 to 2024.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f9fcfe">
+<meta name="theme-color" content="#0b1020">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&amp;family=Libre+Franklin:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&amp;text=%E5%AE%AE%E5%9F%8E%E5%88%A9%E5%85%89&amp;display=swap">
 <link rel="stylesheet" href="styles.css">
+<!-- Marks the page as scripted before it paints, so scroll-in animations can start hidden.
+     If site.js never runs, everything is shown after 3 seconds. -->
+<script>document.documentElement.classList.add('js');setTimeout(function(){var d=document.documentElement;if(!d.classList.contains('site-ready'))d.classList.add('reveal-all');},3000);</script>
 <script src="site.js" defer></script>
 <script type="application/ld+json">
 {
@@ -47,17 +52,34 @@
 </script>
 </head>
 <body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.25v.01M12 17v-6.5M12 13.5a2.75 2.75 0 0 1 5.5 0V17"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path class="solid" d="M12 2c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/></symbol>
+</svg>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="wrap">
+  <div class="wrap header-bar">
     <a class="wordmark" href="#top" translate="no">Riko Miyagi</a>
-    <nav class="site-nav" aria-label="Sections">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+      <svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>
+      <svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Sections">
       <ul role="list">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#about">Outside of work</a></li>
-        <li class="nav-resume"><a href="resume.pdf">Résumé</a></li>
+        <li><a href="#about"><span>About</span><span class="alt" aria-hidden="true">About</span></a></li>
+        <li><a href="#experience"><span>Experience</span><span class="alt" aria-hidden="true">Experience</span></a></li>
+        <li><a href="#projects"><span>Projects</span><span class="alt" aria-hidden="true">Projects</span></a></li>
+        <li><a href="#skills"><span>Skills</span><span class="alt" aria-hidden="true">Skills</span></a></li>
+        <li class="nav-resume"><a href="resume.pdf"><span>Résumé</span><span class="alt" aria-hidden="true">Résumé</span></a></li>
       </ul>
     </nav>
     <a class="lang-switch" href="ja/" hreflang="ja"><span lang="ja">日本語</span><span class="visually-hidden"> (Japanese)</span></a>
@@ -66,39 +88,160 @@
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div class="hero-title">
-        <div class="hero-name">
-          <h1 id="hero-title" translate="no">Riko Miyagi</h1>
-          <p class="name-kanji" lang="ja" translate="no">宮城利光</p>
+    <div class="hero-sky" aria-hidden="true">
+<!-- ridges:start -->
+<svg class="ridge ridge-far" data-depth="0.3" viewBox="0 0 1600 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="ridge-far-fill" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="480"><stop offset="0" stop-color="#9aa8de"/><stop offset="0.09" stop-color="#6676b4"/><stop offset="0.2" stop-color="#3b4985"/><stop offset="0.55" stop-color="#27336a"/><stop offset="1" stop-color="#1e2859"/></linearGradient></defs><path d="M0 480L0.0 278.6L6.3 278.7L12.5 278.2L18.8 274.8L25.0 271.5L31.3 265.5L37.5 259.2L43.8 254.1L50.0 251.7L56.3 246.8L62.5 244.0L68.8 239.5L75.0 235.4L81.3 230.8L87.5 226.2L93.8 218.9L100.0 214.4L106.3 208.3L112.5 207.4L118.8 211.6L125.0 218.6L131.3 222.6L137.5 230.5L143.8 231.4L150.0 235.6L156.3 245.3L162.5 251.5L168.8 259.0L175.0 262.2L181.3 265.2L187.5 270.6L193.8 262.4L200.0 256.8L206.3 251.4L212.5 246.7L218.8 238.2L225.0 229.4L231.3 227.2L237.5 222.7L243.8 215.2L250.0 208.7L256.3 198.4L262.5 189.0L268.8 179.8L275.0 167.9L281.3 161.0L287.5 152.1L293.8 143.1L300.0 131.2L306.3 127.2L312.5 135.3L318.8 148.0L325.0 158.0L331.3 167.9L337.5 178.3L343.8 188.3L350.0 197.6L356.3 206.0L362.5 216.0L368.8 226.3L375.0 236.0L381.3 247.5L387.5 256.4L393.8 262.8L400.0 272.7L406.3 267.3L412.5 258.1L418.8 248.6L425.0 235.9L431.3 229.3L437.5 219.5L443.8 210.2L450.0 205.7L456.3 216.1L462.5 226.7L468.8 232.8L475.0 239.8L481.3 251.6L487.5 259.5L493.8 267.3L500.0 276.8L506.3 286.5L512.5 296.9L518.8 304.0L525.0 310.8L531.3 317.8L537.5 321.5L543.8 326.1L550.0 330.9L556.3 338.7L562.5 341.6L568.8 345.0L575.0 346.8L581.3 349.0L587.5 351.6L593.8 351.3L600.0 352.4L606.3 351.8L612.5 350.8L618.8 348.5L625.0 348.0L631.3 348.2L637.5 344.9L643.8 344.8L650.0 344.1L656.3 345.4L662.5 342.4L668.8 344.7L675.0 344.1L681.3 342.4L687.5 340.7L693.8 342.1L700.0 343.9L706.3 341.6L712.5 337.6L718.8 339.5L725.0 337.7L731.3 335.3L737.5 332.4L743.8 327.4L750.0 320.9L756.3 319.6L762.5 321.1L768.8 319.7L775.0 316.5L781.3 314.2L787.5 312.7L793.8 310.4L800.0 307.0L806.3 308.7L812.5 307.2L818.8 310.1L825.0 313.9L831.3 314.0L837.5 315.9L843.8 314.2L850.0 316.1L856.3 318.6L862.5 319.4L868.8 321.4L875.0 321.3L881.3 326.2L887.5 327.0L893.8 327.4L900.0 329.4L906.3 330.8L912.5 334.1L918.8 331.1L925.0 331.7L931.3 333.1L937.5 332.5L943.8 336.2L950.0 336.2L956.3 338.5L962.5 338.2L968.8 337.2L975.0 333.3L981.3 336.9L987.5 336.4L993.8 335.6L1000.0 337.1L1006.3 339.8L1012.5 338.3L1018.8 335.6L1025.0 334.6L1031.3 334.9L1037.5 333.6L1043.8 330.5L1050.0 327.5L1056.3 324.9L1062.5 319.9L1068.8 314.2L1075.0 305.6L1081.3 295.9L1087.5 284.7L1093.8 277.0L1100.0 267.0L1106.3 259.8L1112.5 251.2L1118.8 239.8L1125.0 227.1L1131.3 216.2L1137.5 206.9L1143.8 197.7L1150.0 185.2L1156.3 174.6L1162.5 163.7L1168.8 153.4L1175.0 167.3L1181.3 181.0L1187.5 192.4L1193.8 206.7L1200.0 220.9L1206.3 231.7L1212.5 241.7L1218.8 236.7L1225.0 228.4L1231.3 219.6L1237.5 207.2L1243.8 200.1L1250.0 188.9L1256.3 176.0L1262.5 165.9L1268.8 150.1L1275.0 137.6L1281.3 125.3L1287.5 114.7L1293.8 100.5L1300.0 101.5L1306.3 112.6L1312.5 124.3L1318.8 135.5L1325.0 142.9L1331.3 157.2L1337.5 168.1L1343.8 179.4L1350.0 190.1L1356.3 203.7L1362.5 213.5L1368.8 220.5L1375.0 229.1L1381.3 237.4L1387.5 245.6L1393.8 254.4L1400.0 259.3L1406.3 268.9L1412.5 276.7L1418.8 284.6L1425.0 281.9L1431.3 275.0L1437.5 269.4L1443.8 261.4L1450.0 249.6L1456.3 243.7L1462.5 233.4L1468.8 226.5L1475.0 216.5L1481.3 204.3L1487.5 196.1L1493.8 186.1L1500.0 178.7L1506.3 178.8L1512.5 187.7L1518.8 195.2L1525.0 205.9L1531.3 212.4L1537.5 222.3L1543.8 229.9L1550.0 233.8L1556.3 240.9L1562.5 249.8L1568.8 255.4L1575.0 259.9L1581.3 262.9L1587.5 267.7L1593.8 274.6L1600.0 278.6L1600 480Z" fill="url(#ridge-far-fill)"/><path class="ridge-rim" d="M0.0 278.6L6.3 278.7L12.5 278.2L18.8 274.8L25.0 271.5L31.3 265.5L37.5 259.2L43.8 254.1L50.0 251.7L56.3 246.8L62.5 244.0L68.8 239.5L75.0 235.4L81.3 230.8L87.5 226.2L93.8 218.9L100.0 214.4L106.3 208.3L112.5 207.4L118.8 211.6L125.0 218.6L131.3 222.6L137.5 230.5L143.8 231.4L150.0 235.6L156.3 245.3L162.5 251.5L168.8 259.0L175.0 262.2L181.3 265.2L187.5 270.6L193.8 262.4L200.0 256.8L206.3 251.4L212.5 246.7L218.8 238.2L225.0 229.4L231.3 227.2L237.5 222.7L243.8 215.2L250.0 208.7L256.3 198.4L262.5 189.0L268.8 179.8L275.0 167.9L281.3 161.0L287.5 152.1L293.8 143.1L300.0 131.2L306.3 127.2L312.5 135.3L318.8 148.0L325.0 158.0L331.3 167.9L337.5 178.3L343.8 188.3L350.0 197.6L356.3 206.0L362.5 216.0L368.8 226.3L375.0 236.0L381.3 247.5L387.5 256.4L393.8 262.8L400.0 272.7L406.3 267.3L412.5 258.1L418.8 248.6L425.0 235.9L431.3 229.3L437.5 219.5L443.8 210.2L450.0 205.7L456.3 216.1L462.5 226.7L468.8 232.8L475.0 239.8L481.3 251.6L487.5 259.5L493.8 267.3L500.0 276.8L506.3 286.5L512.5 296.9L518.8 304.0L525.0 310.8L531.3 317.8L537.5 321.5L543.8 326.1L550.0 330.9L556.3 338.7L562.5 341.6L568.8 345.0L575.0 346.8L581.3 349.0L587.5 351.6L593.8 351.3L600.0 352.4L606.3 351.8L612.5 350.8L618.8 348.5L625.0 348.0L631.3 348.2L637.5 344.9L643.8 344.8L650.0 344.1L656.3 345.4L662.5 342.4L668.8 344.7L675.0 344.1L681.3 342.4L687.5 340.7L693.8 342.1L700.0 343.9L706.3 341.6L712.5 337.6L718.8 339.5L725.0 337.7L731.3 335.3L737.5 332.4L743.8 327.4L750.0 320.9L756.3 319.6L762.5 321.1L768.8 319.7L775.0 316.5L781.3 314.2L787.5 312.7L793.8 310.4L800.0 307.0L806.3 308.7L812.5 307.2L818.8 310.1L825.0 313.9L831.3 314.0L837.5 315.9L843.8 314.2L850.0 316.1L856.3 318.6L862.5 319.4L868.8 321.4L875.0 321.3L881.3 326.2L887.5 327.0L893.8 327.4L900.0 329.4L906.3 330.8L912.5 334.1L918.8 331.1L925.0 331.7L931.3 333.1L937.5 332.5L943.8 336.2L950.0 336.2L956.3 338.5L962.5 338.2L968.8 337.2L975.0 333.3L981.3 336.9L987.5 336.4L993.8 335.6L1000.0 337.1L1006.3 339.8L1012.5 338.3L1018.8 335.6L1025.0 334.6L1031.3 334.9L1037.5 333.6L1043.8 330.5L1050.0 327.5L1056.3 324.9L1062.5 319.9L1068.8 314.2L1075.0 305.6L1081.3 295.9L1087.5 284.7L1093.8 277.0L1100.0 267.0L1106.3 259.8L1112.5 251.2L1118.8 239.8L1125.0 227.1L1131.3 216.2L1137.5 206.9L1143.8 197.7L1150.0 185.2L1156.3 174.6L1162.5 163.7L1168.8 153.4L1175.0 167.3L1181.3 181.0L1187.5 192.4L1193.8 206.7L1200.0 220.9L1206.3 231.7L1212.5 241.7L1218.8 236.7L1225.0 228.4L1231.3 219.6L1237.5 207.2L1243.8 200.1L1250.0 188.9L1256.3 176.0L1262.5 165.9L1268.8 150.1L1275.0 137.6L1281.3 125.3L1287.5 114.7L1293.8 100.5L1300.0 101.5L1306.3 112.6L1312.5 124.3L1318.8 135.5L1325.0 142.9L1331.3 157.2L1337.5 168.1L1343.8 179.4L1350.0 190.1L1356.3 203.7L1362.5 213.5L1368.8 220.5L1375.0 229.1L1381.3 237.4L1387.5 245.6L1393.8 254.4L1400.0 259.3L1406.3 268.9L1412.5 276.7L1418.8 284.6L1425.0 281.9L1431.3 275.0L1437.5 269.4L1443.8 261.4L1450.0 249.6L1456.3 243.7L1462.5 233.4L1468.8 226.5L1475.0 216.5L1481.3 204.3L1487.5 196.1L1493.8 186.1L1500.0 178.7L1506.3 178.8L1512.5 187.7L1518.8 195.2L1525.0 205.9L1531.3 212.4L1537.5 222.3L1543.8 229.9L1550.0 233.8L1556.3 240.9L1562.5 249.8L1568.8 255.4L1575.0 259.9L1581.3 262.9L1587.5 267.7L1593.8 274.6L1600.0 278.6" fill="none"/></svg>
+<svg class="ridge ridge-mid" data-depth="0.15" viewBox="0 0 1600 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="ridge-mid-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#222d61"/><stop offset="1" stop-color="#18214c"/></linearGradient></defs><path d="M0 480L0.0 352.3L12.5 346.2L25.0 343.6L37.5 338.2L50.0 336.5L62.5 332.1L75.0 329.1L87.5 322.6L100.0 314.5L112.5 309.9L125.0 302.3L137.5 291.5L150.0 283.7L162.5 276.1L175.0 280.9L187.5 289.9L200.0 297.4L212.5 304.7L225.0 312.2L237.5 320.9L250.0 328.4L262.5 333.9L275.0 341.0L287.5 342.1L300.0 346.0L312.5 351.7L325.0 361.0L337.5 366.1L350.0 367.8L362.5 373.9L375.0 375.6L387.5 377.8L400.0 379.9L412.5 380.3L425.0 377.1L437.5 374.7L450.0 373.4L462.5 369.4L475.0 365.5L487.5 362.6L500.0 358.5L512.5 349.9L525.0 341.2L537.5 331.4L550.0 324.5L562.5 316.3L575.0 311.6L587.5 303.6L600.0 304.7L612.5 312.9L625.0 316.9L637.5 325.0L650.0 333.1L662.5 340.7L675.0 347.4L687.5 355.0L700.0 360.9L712.5 364.2L725.0 368.4L737.5 372.2L750.0 371.7L762.5 368.6L775.0 369.0L787.5 365.8L800.0 360.9L812.5 358.3L825.0 355.2L837.5 348.8L850.0 340.7L862.5 335.4L875.0 329.3L887.5 323.9L900.0 315.6L912.5 306.7L925.0 295.9L937.5 288.7L950.0 278.2L962.5 271.0L975.0 284.1L987.5 299.4L1000.0 311.4L1012.5 324.9L1025.0 335.2L1037.5 346.3L1050.0 354.3L1062.5 362.3L1075.0 368.9L1087.5 372.8L1100.0 379.5L1112.5 386.5L1125.0 389.9L1137.5 391.5L1150.0 392.7L1162.5 396.9L1175.0 398.2L1187.5 398.4L1200.0 398.3L1212.5 395.3L1225.0 394.3L1237.5 394.5L1250.0 397.2L1262.5 393.6L1275.0 386.5L1287.5 382.9L1300.0 374.9L1312.5 371.2L1325.0 368.9L1337.5 367.3L1350.0 361.4L1362.5 351.7L1375.0 344.1L1387.5 335.5L1400.0 330.2L1412.5 321.8L1425.0 309.6L1437.5 300.6L1450.0 303.6L1462.5 311.3L1475.0 318.9L1487.5 324.7L1500.0 328.4L1512.5 334.9L1525.0 338.1L1537.5 344.5L1550.0 350.3L1562.5 357.1L1575.0 363.0L1587.5 368.4L1600.0 372.4L1600 480Z" fill="url(#ridge-mid-fill)"/><path class="ridge-rim ridge-rim-faint" d="M0.0 352.3L12.5 346.2L25.0 343.6L37.5 338.2L50.0 336.5L62.5 332.1L75.0 329.1L87.5 322.6L100.0 314.5L112.5 309.9L125.0 302.3L137.5 291.5L150.0 283.7L162.5 276.1L175.0 280.9L187.5 289.9L200.0 297.4L212.5 304.7L225.0 312.2L237.5 320.9L250.0 328.4L262.5 333.9L275.0 341.0L287.5 342.1L300.0 346.0L312.5 351.7L325.0 361.0L337.5 366.1L350.0 367.8L362.5 373.9L375.0 375.6L387.5 377.8L400.0 379.9L412.5 380.3L425.0 377.1L437.5 374.7L450.0 373.4L462.5 369.4L475.0 365.5L487.5 362.6L500.0 358.5L512.5 349.9L525.0 341.2L537.5 331.4L550.0 324.5L562.5 316.3L575.0 311.6L587.5 303.6L600.0 304.7L612.5 312.9L625.0 316.9L637.5 325.0L650.0 333.1L662.5 340.7L675.0 347.4L687.5 355.0L700.0 360.9L712.5 364.2L725.0 368.4L737.5 372.2L750.0 371.7L762.5 368.6L775.0 369.0L787.5 365.8L800.0 360.9L812.5 358.3L825.0 355.2L837.5 348.8L850.0 340.7L862.5 335.4L875.0 329.3L887.5 323.9L900.0 315.6L912.5 306.7L925.0 295.9L937.5 288.7L950.0 278.2L962.5 271.0L975.0 284.1L987.5 299.4L1000.0 311.4L1012.5 324.9L1025.0 335.2L1037.5 346.3L1050.0 354.3L1062.5 362.3L1075.0 368.9L1087.5 372.8L1100.0 379.5L1112.5 386.5L1125.0 389.9L1137.5 391.5L1150.0 392.7L1162.5 396.9L1175.0 398.2L1187.5 398.4L1200.0 398.3L1212.5 395.3L1225.0 394.3L1237.5 394.5L1250.0 397.2L1262.5 393.6L1275.0 386.5L1287.5 382.9L1300.0 374.9L1312.5 371.2L1325.0 368.9L1337.5 367.3L1350.0 361.4L1362.5 351.7L1375.0 344.1L1387.5 335.5L1400.0 330.2L1412.5 321.8L1425.0 309.6L1437.5 300.6L1450.0 303.6L1462.5 311.3L1475.0 318.9L1487.5 324.7L1500.0 328.4L1512.5 334.9L1525.0 338.1L1537.5 344.5L1550.0 350.3L1562.5 357.1L1575.0 363.0L1587.5 368.4L1600.0 372.4" fill="none"/></svg>
+<svg class="ridge ridge-near" data-depth="0" viewBox="0 0 1600 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="ridge-near-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131b3f"/><stop offset="0.65" stop-color="#0b1020"/></linearGradient></defs><path d="M0 480L0.0 420.5L12.5 422.6L25.0 422.9L37.5 421.9L50.0 422.8L62.5 423.2L75.0 422.6L87.5 424.0L100.0 423.2L112.5 421.6L125.0 420.9L137.5 420.2L150.0 418.4L162.5 416.9L175.0 416.7L187.5 417.5L200.0 418.1L212.5 416.4L225.0 413.0L237.5 411.2L250.0 411.1L262.5 410.5L275.0 407.5L287.5 405.4L300.0 403.1L312.5 403.2L325.0 401.3L337.5 399.8L350.0 398.5L362.5 395.8L375.0 392.6L387.5 390.2L400.0 388.5L412.5 391.4L425.0 393.8L437.5 395.3L450.0 397.7L462.5 401.2L475.0 403.6L487.5 407.1L500.0 411.5L512.5 412.7L525.0 414.0L537.5 416.7L550.0 417.8L562.5 419.7L575.0 420.7L587.5 422.2L600.0 421.4L612.5 424.4L625.0 425.6L637.5 425.9L650.0 426.5L662.5 429.1L675.0 431.4L687.5 433.1L700.0 435.6L712.5 434.2L725.0 434.3L737.5 434.9L750.0 434.7L762.5 434.2L775.0 434.6L787.5 436.1L800.0 436.2L812.5 435.3L825.0 432.6L837.5 430.5L850.0 429.8L862.5 428.1L875.0 426.2L887.5 426.4L900.0 424.9L912.5 422.0L925.0 420.6L937.5 418.6L950.0 414.3L962.5 411.9L975.0 410.9L987.5 408.7L1000.0 405.5L1012.5 402.8L1025.0 399.1L1037.5 394.3L1050.0 390.7L1062.5 386.4L1075.0 382.4L1087.5 375.7L1100.0 370.4L1112.5 366.0L1125.0 363.8L1137.5 367.6L1150.0 372.2L1162.5 375.5L1175.0 380.0L1187.5 382.4L1200.0 384.0L1212.5 387.5L1225.0 389.1L1237.5 391.3L1250.0 394.3L1262.5 399.6L1275.0 403.4L1287.5 405.8L1300.0 408.6L1312.5 408.9L1325.0 410.8L1337.5 414.0L1350.0 415.3L1362.5 416.5L1375.0 418.2L1387.5 419.6L1400.0 423.1L1412.5 423.3L1425.0 422.2L1437.5 423.9L1450.0 424.9L1462.5 424.8L1475.0 422.9L1487.5 423.4L1500.0 422.0L1512.5 420.6L1525.0 420.6L1537.5 420.2L1550.0 419.3L1562.5 418.8L1575.0 418.4L1587.5 416.8L1600.0 416.7L1600 480Z" fill="url(#ridge-near-fill)"/></svg>
+<!-- ridges:end -->
+    </div>
+    <div class="wrap hero-inner">
+      <p class="hero-role">Energy data analyst</p>
+      <h1 id="hero-title" translate="no">Riko Miyagi</h1>
+      <p class="name-kanji" lang="ja" translate="no">宮城利光</p>
+      <p class="hero-study"><span class="line">Geospatial Data Science <span class="nowrap">(Co-op)</span> student</span> <span class="line">at the University of Waterloo</span></p>
+    </div>
+    <a class="scroll-cue" href="#about">
+      <span>About me</span>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-down"/></svg>
+    </a>
+  </section>
+
+  <section class="section about-section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about">
+        <figure class="about-photo" data-reveal>
+          <span class="photo-frame"><img src="assets/headshot.jpg" width="900" height="924" alt="Riko Miyagi smiling on a mountain ridge in the Dolomites."></span>
+          <svg class="spark spark-a" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+          <svg class="spark spark-b" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+          <svg class="spark spark-c" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+        </figure>
+        <div class="about-body" data-reveal style="--i:1">
+          <h2 id="about-title">About me</h2>
+          <p>I’m interested in how we produce and use <b class="hl">energy</b>, and I like turning messy data into <b class="hl">clear answers</b>. I’ve spent two <span class="nowrap">co-op</span> terms working with energy data at <b class="hl">Ecobee</b> and <b class="hl">Parity</b>, and my goal is to build a career in data and energy. I’m based in the Greater Toronto Area.</p>
+          <p>I’m Japanese-Canadian, speak Japanese at home, and plan to return to Japan after graduation. I’ve practiced <b class="hl">karate</b> since I was three, hold a second-degree black belt (<b class="hl">Nidan</b>) in <span class="nowrap">Goju-ryu</span> and now help coach at my dojo. I also love getting out into the <b class="hl">mountains</b> whenever I can.</p>
+          <ul class="about-actions" role="list">
+            <li><a class="button button-glow" href="resume.pdf"><span>Résumé (PDF)</span></a></li>
+            <li><a class="pill email" href="mailto:rmiyagi@uwaterloo.ca"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>rmiyagi@uwaterloo.ca</a></li>
+            <li><a class="pill" href="https://www.linkedin.com/in/rikomiyagi"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-in"/></svg>LinkedIn</a></li>
+          </ul>
         </div>
-        <p class="hero-role">Energy data analyst</p>
       </div>
-      <figure class="hero-portrait">
-        <img src="assets/headshot.jpg" width="900" height="924" fetchpriority="high" alt="Riko Miyagi smiling on a mountain ridge in the Dolomites.">
-      </figure>
-      <div class="hero-body">
-        <p class="hero-study">Geospatial Data Science <span class="nowrap">(Co-op)</span> student at the University of Waterloo</p>
-        <p class="lede">I’m interested in how we produce and use energy, and I like turning messy data into clear answers. I’ve spent two <span class="nowrap">co-op</span> terms working with energy data at Ecobee and Parity, and my goal is to build a career in data and energy. I’m based in the Greater Toronto Area.</p>
-        <ul class="hero-actions" role="list">
-          <li><a class="button" href="resume.pdf">Résumé (PDF)</a></li>
-          <li><a class="email" href="mailto:rmiyagi@uwaterloo.ca">rmiyagi@uwaterloo.ca</a></li>
-          <li><a href="https://www.linkedin.com/in/rikomiyagi">LinkedIn</a></li>
+
+      <div class="photos">
+        <figure style="--ar:0.9245" data-reveal>
+          <img src="assets/karate-shodan.jpg" width="1017" height="1100" loading="lazy" alt="Riko in a karate gi and black belt, holding a certificate beside an instructor in a black gi at the dojo.">
+          <figcaption>Karate: Nidan, <span class="nowrap">Goju-ryu</span></figcaption>
+        </figure>
+        <figure style="--ar:1.35;--i:1" data-reveal>
+          <img src="assets/hike-2.jpg" width="1000" height="741" loading="lazy" alt="Three huge rock towers wrapped in cloud, with a hiker sitting on a boulder in front.">
+          <figcaption>Hiking in the Dolomites, Italy</figcaption>
+        </figure>
+        <figure style="--ar:0.7355;--i:2" data-reveal>
+          <img src="assets/hike-4.jpg" width="809" height="1100" loading="lazy" alt="Three hikers standing beside a metal summit cross on a rocky peak.">
+          <figcaption>Tofana di Mezzo summit, 3,244&nbsp;m</figcaption>
+        </figure>
+        <figure style="--ar:1.3282;--i:3" data-reveal>
+          <img src="assets/hike-1.jpg" width="1461" height="1100" loading="lazy" alt="Riko sitting on top of a rock pillar, with jagged grey peaks and big white clouds behind.">
+          <figcaption>Auronzo di Cadore, Italy</figcaption>
+        </figure>
+        <figure style="--ar:0.7491;--i:4" data-reveal>
+          <img src="assets/hike-3.jpg" width="824" height="1100" loading="lazy" alt="A green valley seen from a high trail, with pink wildflowers in the foreground.">
+          <figcaption>Hiking in Switzerland</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="experience-title">Experience</h2>
+      </div>
+
+      <ol class="timeline" role="list">
+        <li class="tl-entry" data-reveal>
+          <div class="tl-when">
+            <p><span class="tl-year">2026</span> <span class="tl-months">Sep–Dec</span></p>
+          </div>
+          <div class="tl-body">
+            <div class="tl-head">
+              <h3><a class="tl-org" href="https://www.ecobee.com/">Ecobee</a> <span class="tl-role">Energy Data Intern</span></h3>
+              <p class="tl-where">Co-op, Toronto, ON</p>
+            </div>
+            <ul class="bullets">
+              <li>Diagnosed a zip-code formatting bug that was causing a key capture-rate metric to be misreported at <b class="hl">100%</b>, correcting it to the accurate <b class="hl">7.3%</b> and improving the overall capture rate reported across <b class="hl">32 enrollment programs</b> to <b class="hl">15.6%</b>.</li>
+              <li>Calculated demand-response (DR) and grid-response (GR) eligible device counts by zip code and equipment type in <b class="hl">BigQuery</b> across <b class="hl">25+ utility and energy program partners</b>, directly informing enrollment and program-expansion decisions.</li>
+              <li>Designed and built an automated <b class="hl">Tableau dashboard</b> for thermostat footprint count requests, cutting BigQuery query execution time and accelerating turnaround for utility demand-response programs.</li>
+              <li>Fielded <b class="hl">20+ ad hoc data requests</b> and built custom SQL queries to support program analysis and reporting for the team.</li>
+              <li>Rebuilt core BigQuery reporting tables onto a redesigned <b class="hl">data warehouse schema</b>, resolving data-quality gaps in enrollment and device-eligibility fields.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl-entry" data-reveal>
+          <div class="tl-when">
+            <p><span class="tl-year">2026</span> <span class="tl-months">Jan–Apr</span></p>
+          </div>
+          <div class="tl-body">
+            <div class="tl-head">
+              <h3><a class="tl-org" href="https://www.paritygo.com/">Parity Inc.</a> <span class="tl-role">Energy Measurement and Verification Intern</span></h3>
+              <p class="tl-where">Co-op, Toronto, ON</p>
+            </div>
+            <ul class="bullets">
+              <li>Measured and verified energy and emissions savings from AI-driven HVAC optimization across <b class="hl">200+ commercial buildings</b> in North America.</li>
+              <li>Produced <b class="hl">energy savings reports</b> including baseline comparisons and performance analyses to support guaranteed savings commitments for client portfolios.</li>
+              <li>Detected and resolved anomalies in utility billing data across client portfolios, and built automation tools using <b class="hl">Google Apps Script</b> to streamline auditing workflows and reduce manual review time.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <div class="subsection" id="teaching">
+        <h3 class="subsection-title" data-reveal>Teaching and coaching</h3>
+        <ul class="cards cards-2" role="list">
+          <li class="card" data-reveal>
+            <h4 class="card-title"><a href="https://kwkarate.ca/">KW Meibukan Karate Dojo</a></h4>
+            <p class="card-meta"><span class="card-role">Assistant Coach</span> <span class="card-place">Waterloo</span> <span class="when">2019–present</span></p>
+            <p>Helps teach children’s classes and substitute-instructs adult classes of 30+ students.</p>
+          </li>
+          <li class="card" data-reveal style="--i:1">
+            <h4 class="card-title"><a href="https://stlouis.wcdsb.ca/">St. Louis Summer Japanese Language Program</a></h4>
+            <p class="card-meta"><span class="card-role">Language Teaching Assistant</span> <span class="when">Jul–Sep 2022</span></p>
+            <p>Assisted the lead instructor with a class of 30+ students, gave one-on-one help and helped create teaching material.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="subsection" id="earlier">
+        <h3 class="subsection-title" data-reveal>Earlier work</h3>
+        <ul class="cards cards-2" role="list">
+          <li class="card card-quiet" data-reveal>
+            <h4 class="card-title"><a href="https://www.chicopee.ca/">Chicopee Ski Club</a></h4>
+            <p class="card-meta"><span class="card-role">Line Cook</span> <span class="card-place">Kitchener</span> <span class="when">Dec 2022–Apr 2023</span></p>
+            <p>Operated fryers and grill in a fast-paced kitchen, prepared ingredients by cleaning and cutting vegetables and meat, cleaned dishes, stocked shelves and took orders.</p>
+          </li>
+          <li class="card card-quiet" data-reveal style="--i:1">
+            <h4 class="card-title">Debrodniks Donuts</h4>
+            <p class="card-meta"><span class="card-role">Cashier and Cleaner</span> <span class="card-place">Kitchener</span> <span class="when">Jul 2021–Nov 2022</span></p>
+            <p>Worked front-of-house as cashier, explained different donut flavours to customers and handled transactions, and cleaned trays and baking racks and organized the kitchen area.</p>
+          </li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="section" id="projects" aria-labelledby="projects-title">
-    <div class="wrap">
-      <div class="section-head">
+  <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+    <div class="banner">
+      <div class="wrap banner-inner">
         <h2 id="projects-title">Projects</h2>
         <p>Energy models, databases and analysis built on public data. The simulator and the thermostat calculator run in your browser.</p>
       </div>
+    </div>
 
+    <div class="wrap">
       <ol class="projects" role="list">
-        <li>
-          <article class="project" id="snow-hydro" aria-labelledby="p-snow">
+        <li class="is-feature">
+          <article class="project" id="snow-hydro" aria-labelledby="p-snow" data-reveal>
             <header class="project-head">
               <h3 id="p-snow">Snow-to-Hydropower Analysis, Japan’s Shinano River Basin</h3>
               <p class="project-meta"><time datetime="2026-12">December 2026</time></p>
@@ -159,18 +302,18 @@
 </figure>
 <!-- snow-chart:end -->
             </div>
+            <ul class="tech" role="list" aria-label="Built with"><li>Python</li><li>pandas</li><li>NumPy</li><li>DuckDB</li><li>SQL</li><li>GitHub Actions</li></ul>
             <p class="project-summary">Tests whether winter snow in Japan’s Shinano River basin predicts how much water its rivers carry in spring, and how much hydropower Niigata and Nagano generate.</p>
             <dl class="sheet">
               <div><dt>Data</dt><dd>Daily weather at 15 Japan Meteorological Agency stations, daily flow at four MLIT river gauges and monthly hydro generation by prefecture: 1.65 million records, <span class="nowrap">1960–2026</span></dd></div>
               <div><dt>Method</dt><dd>A Python pipeline checks every raw file, then builds a DuckDB database; <span class="nowrap">Mann-Kendall</span> trend tests with Sen’s slope; permutation-tested correlations; unit tests on every push</dd></div>
               <div class="result"><dt>Result</dt><dd>Since 1989, snowfall has fallen at 9 of 10 stations, by a median 9.3% per decade. In Niigata, a winter’s deepest snow predicts spring river flow (r&nbsp;=&nbsp;0.68–0.90) and spring hydro generation (r&nbsp;=&nbsp;0.72)</dd></div>
-              <div><dt>Built with</dt><dd>Python, pandas, NumPy, DuckDB, SQL, GitHub Actions</dd></div>
             </dl>
           </article>
         </li>
 
         <li>
-          <article class="project" id="japan-energy-futures" aria-labelledby="p-simulator">
+          <article class="project" id="japan-energy-futures" aria-labelledby="p-simulator" data-reveal>
             <header class="project-head">
               <h3 id="p-simulator">Japan Energy Futures Simulator</h3>
               <p class="project-meta"><time datetime="2026-10">October 2026</time></p>
@@ -178,19 +321,19 @@
             <figure class="project-media">
               <img src="assets/work-simulator.jpg" width="1120" height="558" alt="The simulator: scenario presets and sliders for target year and nuclear restarts beside a stacked area chart of Japan’s electricity generation by fuel, 2000 to 2030.">
             </figure>
+            <ul class="tech" role="list" aria-label="Built with"><li>JavaScript</li><li>Chart.js</li></ul>
             <p class="project-summary">An interactive model of Japan’s electricity mix and grid carbon intensity to 2040. Three levers (nuclear restarts, renewable growth and coal phase-down) recalculate the projection live, and any scenario can be shared as a link or exported as CSV.</p>
             <dl class="sheet">
               <div><dt>Data</dt><dd>U.S. EIA generation by fuel, 2000–2024; Ember carbon intensity for validation</dd></div>
               <div><dt>Method</dt><dd>Natural gas balances flat demand; lifecycle emission factors by fuel; tracks dependence on imported fuel</dd></div>
               <div class="result"><dt>Result</dt><dd>Matches Japan’s actual 2000–2024 carbon intensity with R²&nbsp;=&nbsp;0.978 and a mean absolute percentage error of 1.4%</dd></div>
-              <div><dt>Built with</dt><dd>JavaScript, Chart.js</dd></div>
             </dl>
-            <p class="links"><a href="https://riko-miyagi.github.io/japan-energy-futures-simulator/">Open the simulator</a> <a href="https://github.com/riko-miyagi/japan-energy-futures-simulator">Code on GitHub<span class="visually-hidden">: Japan Energy Futures Simulator</span></a></p>
+            <p class="links"><a href="https://riko-miyagi.github.io/japan-energy-futures-simulator/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg>Open the simulator</a> <a href="https://github.com/riko-miyagi/japan-energy-futures-simulator"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"/></svg>Code on GitHub<span class="visually-hidden">: Japan Energy Futures Simulator</span></a></p>
           </article>
         </li>
 
         <li>
-          <article class="project" id="smart-thermostat" aria-labelledby="p-thermostat">
+          <article class="project" id="smart-thermostat" aria-labelledby="p-thermostat" data-reveal style="--i:1">
             <header class="project-head">
               <h3 id="p-thermostat">Smart Thermostat Savings Calculator</h3>
               <p class="project-meta"><time datetime="2026-10">October 2026</time></p>
@@ -198,19 +341,19 @@
             <figure class="project-media">
               <img src="assets/work-thermostat.jpg" width="1120" height="563" loading="lazy" alt="The calculator’s results: an estimated $155 a year saved with a smart thermostat, $121 on heating and $34 on cooling.">
             </figure>
+            <ul class="tech" role="list" aria-label="Built with"><li>JavaScript</li><li>no libraries</li></ul>
             <p class="project-summary">Estimates what a smart thermostat would save a Canadian household on heating and cooling, in dollars, emissions and payback time, from plain-language questions about the home and its routine.</p>
             <dl class="sheet">
               <div><dt>Data</dt><dd>Degree days for about 40 cities in every province and territory; provincial utility rates and grid carbon intensity</dd></div>
               <div><dt>Method</dt><dd>Degree-day model scaled by home size, insulation and heating system, with the U.S. Department of Energy’s temperature-setback rule</dd></div>
               <div class="result"><dt>Result</dt><dd>Savings of up to 28% in dollars and emissions, plus a payback period; logic validated against test cases before release</dd></div>
-              <div><dt>Built with</dt><dd>JavaScript, no libraries</dd></div>
             </dl>
-            <p class="links"><a href="https://riko-miyagi.github.io/smart-thermostat-savings-calculator/">Open the calculator</a> <a href="https://github.com/riko-miyagi/smart-thermostat-savings-calculator">Code on GitHub<span class="visually-hidden">: Smart Thermostat Savings Calculator</span></a></p>
+            <p class="links"><a href="https://riko-miyagi.github.io/smart-thermostat-savings-calculator/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg>Open the calculator</a> <a href="https://github.com/riko-miyagi/smart-thermostat-savings-calculator"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"/></svg>Code on GitHub<span class="visually-hidden">: Smart Thermostat Savings Calculator</span></a></p>
           </article>
         </li>
 
         <li>
-          <article class="project" id="grid-carbon" aria-labelledby="p-grid">
+          <article class="project" id="grid-carbon" aria-labelledby="p-grid" data-reveal>
             <header class="project-head">
               <h3 id="p-grid">Grid Carbon Intensity Comparison</h3>
               <p class="project-meta"><time datetime="2026-10">October 2026</time></p>
@@ -288,19 +431,19 @@
 </figure>
 <!-- chart:end -->
             </div>
+            <ul class="tech" role="list" aria-label="Built with"><li>SQL</li><li>SQLite</li></ul>
             <p class="project-summary">A SQLite database comparing how much CO<sub>2</sub> five countries’ grids emitted per kilowatt-hour from 2000 to 2024, chosen for their very different fuel mixes.</p>
             <dl class="sheet">
               <div><dt>Data</dt><dd>Ember yearly electricity data for Canada, France, Germany, Japan and Poland: 125 country-years</dd></div>
               <div><dt>Method</dt><dd>Two-table relational schema; queries with joins, conditional aggregation and window functions (LAG, RANK)</dd></div>
               <div class="result"><dt>Result</dt><dd>Averaged over the years after 2011, Germany’s grid was 18.8% cleaner than before while phasing out nuclear; Japan’s was 20.5% dirtier</dd></div>
-              <div><dt>Built with</dt><dd>SQL, SQLite</dd></div>
             </dl>
-            <p class="links"><a href="https://github.com/riko-miyagi/grid-carbon-intensity-sql">Code and queries on GitHub</a></p>
+            <p class="links"><a href="https://github.com/riko-miyagi/grid-carbon-intensity-sql"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"/></svg>Code and queries on GitHub</a></p>
           </article>
         </li>
 
         <li>
-          <article class="project" id="ontario-demand" aria-labelledby="p-demand">
+          <article class="project" id="ontario-demand" aria-labelledby="p-demand" data-reveal style="--i:1">
             <header class="project-head">
               <h3 id="p-demand">Ontario Electricity Demand Analysis</h3>
               <p class="project-meta"><time datetime="2026-04">April 2026</time></p>
@@ -308,202 +451,121 @@
             <figure class="project-media">
               <img src="assets/work-ontario-demand.jpg" width="1120" height="630" loading="lazy" alt="Winter results slide: residential customers average 920 kWh a month and small businesses 3,000 kWh, with consumption compared by day of the week.">
             </figure>
+            <ul class="tech" role="list" aria-label="Built with"><li>R</li></ul>
             <p class="project-summary">Compares how Ontario homes and small businesses use electricity, season by season, across a year of smart meter data.</p>
             <dl class="sheet">
               <div><dt>Data</dt><dd>12 months of IESO smart meter data for Residential and Small General Service (under 50&nbsp;kW) customers</dd></div>
               <div><dt>Method</dt><dd>Cleaned and merged the data in R, then compared consumption patterns by season and day of the week</dd></div>
               <div class="result"><dt>Result</dt><dd>Both groups used the most electricity in winter, 920&nbsp;kWh a month per home and 3,000&nbsp;kWh per small business; year-round, business use fell about 40% on weekends, when home use was highest</dd></div>
-              <div><dt>Built with</dt><dd>R</dd></div>
             </dl>
-            <p class="links"><a href="https://drive.google.com/file/d/1fzW4eMmGqTB06jWdKQW92Z_DHD7ZaVyN/view">View the slides (PDF)</a></p>
+            <p class="links"><a href="https://drive.google.com/file/d/1fzW4eMmGqTB06jWdKQW92Z_DHD7ZaVyN/view"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>View the slides (PDF)</a></p>
           </article>
         </li>
       </ol>
 
       <div class="subsection">
-        <h3 class="subsection-title">Other projects</h3>
-        <ul class="compact" role="list">
-          <li id="fukushima">
-            <p class="compact-head"><span><b>Japan’s Post-Fukushima Energy Transition</b></span> <span class="when">Sep 2026</span></p>
-            <p>Tableau dashboard of how Japan’s electricity generation shifted between fuels after the 2011 accident, viewable in TWh or as share of the mix. Nuclear’s average share of generation fell from 26% before Fukushima to 3.7% after. <a href="https://public.tableau.com/views/JapanPostFukushimaEnergyTransition/Dashboard1">Dashboard (Tableau Public)</a></p>
+        <h3 class="subsection-title" data-reveal>Other projects</h3>
+        <ul class="cards cards-3" role="list">
+          <li class="card" id="fukushima" data-reveal>
+            <h4 class="card-title">Japan’s Post-Fukushima Energy Transition</h4>
+            <p class="card-meta"><span class="when">Sep 2026</span></p>
+            <p>Tableau dashboard of how Japan’s electricity generation shifted between fuels after the 2011 accident, viewable in TWh or as share of the mix. Nuclear’s average share of generation fell from 26% before Fukushima to 3.7% after.</p>
+            <p class="card-link"><a href="https://public.tableau.com/views/JapanPostFukushimaEnergyTransition/Dashboard1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg>Dashboard (Tableau Public)</a></p>
           </li>
-          <li id="wind-farm">
-            <p class="compact-head"><span><b>Wind Farm Suitability Analysis</b>, Huron County, Ontario</span> <span class="when">Apr 2026</span></p>
-            <p>Weighted overlay of land use, setback distances, wind speed and ecological sensitivity to rank sites for wind farms, in ArcGIS Pro. <a href="https://drive.google.com/file/d/1iPV9GKIfwLjmsB7lo4iYezLQt0z7GNTS/view">Report (PDF)</a></p>
+          <li class="card" id="wind-farm" data-reveal style="--i:1">
+            <h4 class="card-title">Wind Farm Suitability Analysis</h4>
+            <p class="card-meta"><span class="card-place">Huron County, Ontario</span> <span class="when">Apr 2026</span></p>
+            <p>Weighted overlay of land use, setback distances, wind speed and ecological sensitivity to rank sites for wind farms, in ArcGIS Pro.</p>
+            <p class="card-link"><a href="https://drive.google.com/file/d/1iPV9GKIfwLjmsB7lo4iYezLQt0z7GNTS/view"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Report (PDF)</a></p>
           </li>
-          <li id="tsunami">
-            <p class="compact-head"><span><b>Japan Tsunami Evacuation Shelter Coverage</b></span> <span class="when">Mar 2026</span></p>
-            <p>Filtered a 115,446-record national shelter database to 40,391 tsunami-designated sites and mapped them by prefecture, in QGIS. <a href="https://drive.google.com/file/d/1qzKIKrD41L68hd9Kj3lLgIAlKn7P7YB-/view">Map (PDF)<span class="visually-hidden">: Japan tsunami shelter coverage</span></a></p>
+          <li class="card" id="tsunami" data-reveal style="--i:2">
+            <h4 class="card-title">Japan Tsunami Evacuation Shelter Coverage</h4>
+            <p class="card-meta"><span class="when">Mar 2026</span></p>
+            <p>Filtered a 115,446-record national shelter database to 40,391 tsunami-designated sites and mapped them by prefecture, in QGIS.</p>
+            <p class="card-link"><a href="https://drive.google.com/file/d/1qzKIKrD41L68hd9Kj3lLgIAlKn7P7YB-/view"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Map (PDF)<span class="visually-hidden">: Japan tsunami shelter coverage</span></a></p>
           </li>
-          <li id="heat-pump">
-            <p class="compact-head"><span><b>Heat Pump vs. Gas Furnace Feasibility Study</b>, Ontario</span> <span class="when">Feb 2026</span></p>
-            <p>Python model of the 15-year cost of ownership and emissions of an air-source heat pump and a natural gas furnace, using Ontario energy rates and rebates. <a href="https://v0-heat-pump-vs-gas.vercel.app/">Interactive site</a></p>
+          <li class="card" id="heat-pump" data-reveal>
+            <h4 class="card-title">Heat Pump vs. Gas Furnace Feasibility Study</h4>
+            <p class="card-meta"><span class="card-place">Ontario</span> <span class="when">Feb 2026</span></p>
+            <p>Python model of the 15-year cost of ownership and emissions of an air-source heat pump and a natural gas furnace, using Ontario energy rates and rebates.</p>
+            <p class="card-link"><a href="https://v0-heat-pump-vs-gas.vercel.app/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg>Interactive site</a></p>
           </li>
-          <li id="cyclistic">
-            <p class="compact-head"><span><b>Cyclistic Bike-Share Case Study</b>, Google Data Analytics capstone</span> <span class="when">Jul 2025</span></p>
-            <p>Cleaned and merged 12 months of trip data in R to compare casual riders with members, and recommended how to convert casual riders. <a href="https://drive.google.com/file/d/1bC9OgCiY1Sd3s10pF-2hh4cDYZb_FfWr/view?usp=sharing">Slides (PDF)</a></p>
+          <li class="card" id="cyclistic" data-reveal style="--i:1">
+            <h4 class="card-title">Cyclistic Bike-Share Case Study</h4>
+            <p class="card-meta"><span class="card-place">Google Data Analytics capstone</span> <span class="when">Jul 2025</span></p>
+            <p>Cleaned and merged 12 months of trip data in R to compare casual riders with members, and recommended how to convert casual riders.</p>
+            <p class="card-link"><a href="https://drive.google.com/file/d/1bC9OgCiY1Sd3s10pF-2hh4cDYZb_FfWr/view?usp=sharing"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Slides (PDF)</a></p>
           </li>
-          <li id="ontario-liberal">
-            <p class="compact-head"><span><b>Ontario Liberal Party Support Mapping</b>, 2021 federal election</span> <span class="when">Nov 2024</span></p>
-            <p>Processed and visualized 2021 federal election results for each of Ontario’s electoral districts in QGIS. Created choropleth maps with statistical classification showing Liberal vote share ranging from 4.2% to 69.4%. Identified a strong urban-rural divide, with urban centers showing 50-60%+ support versus 20-30% in rural districts. <a href="https://drive.google.com/file/d/1zzKFSlAlNjh-VhcHPeLaNSW8D-erK1EL/view?usp=sharing">Map (PDF)<span class="visually-hidden">: Ontario Liberal support</span></a></p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-tint" id="experience" aria-labelledby="experience-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="experience-title">Experience</h2>
-      </div>
-
-      <ol class="entries" role="list">
-        <li class="entry">
-          <div class="entry-meta">
-            <p>Sep–Dec 2026</p>
-            <p>Co-op, Toronto, ON</p>
-          </div>
-          <div class="entry-body">
-            <h3>Energy Data Intern</h3>
-            <p class="entry-org"><a href="https://www.ecobee.com/">Ecobee</a></p>
-            <ul class="bullets">
-              <li>Diagnosed a zip-code formatting bug that was causing a key capture-rate metric to be misreported at 100%, correcting it to the accurate 7.3% and improving the overall capture rate reported across 32 enrollment programs to 15.6%.</li>
-              <li>Calculated demand-response (DR) and grid-response (GR) eligible device counts by zip code and equipment type in BigQuery across 25+ utility and energy program partners, directly informing enrollment and program-expansion decisions.</li>
-              <li>Designed and built an automated Tableau dashboard for thermostat footprint count requests, cutting BigQuery query execution time and accelerating turnaround for utility demand-response programs.</li>
-              <li>Fielded 20+ ad hoc data requests and built custom SQL queries to support program analysis and reporting for the team.</li>
-              <li>Rebuilt core BigQuery reporting tables onto a redesigned data warehouse schema, resolving data-quality gaps in enrollment and device-eligibility fields.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="entry">
-          <div class="entry-meta">
-            <p>Jan–Apr 2026</p>
-            <p>Co-op, Toronto, ON</p>
-          </div>
-          <div class="entry-body">
-            <h3>Energy Measurement and Verification Intern</h3>
-            <p class="entry-org"><a href="https://www.paritygo.com/">Parity Inc.</a></p>
-            <ul class="bullets">
-              <li>Measured and verified energy and emissions savings from AI-driven HVAC optimization across 200+ commercial buildings in North America.</li>
-              <li>Produced energy savings reports including baseline comparisons and performance analyses to support guaranteed savings commitments for client portfolios.</li>
-              <li>Detected and resolved anomalies in utility billing data across client portfolios, and built automation tools using Google Apps Script to streamline auditing workflows and reduce manual review time.</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-
-      <div class="subsection" id="teaching">
-        <h3 class="subsection-title">Teaching and coaching</h3>
-        <ul class="compact" role="list">
-          <li>
-            <p class="compact-head"><span><b>Assistant Coach</b>, <a href="https://kwkarate.ca/">KW Meibukan Karate Dojo</a>, Waterloo</span> <span class="when">2019–present</span></p>
-            <p>Helps teach children’s classes and substitute-instructs adult classes of 30+ students.</p>
-          </li>
-          <li>
-            <p class="compact-head"><span><b>Language Teaching Assistant</b>, <a href="https://stlouis.wcdsb.ca/">St. Louis Summer Japanese Language Program</a></span> <span class="when">Jul–Sep 2022</span></p>
-            <p>Assisted the lead instructor with a class of 30+ students, gave one-on-one help and helped create teaching material.</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="subsection" id="earlier">
-        <h3 class="subsection-title">Earlier work</h3>
-        <ul class="compact" role="list">
-          <li>
-            <p class="compact-head"><span><b>Line Cook</b>, <a href="https://www.chicopee.ca/">Chicopee Ski Club</a>, Kitchener</span> <span class="when">Dec 2022–Apr 2023</span></p>
-            <p>Operated fryers and grill in a fast-paced kitchen, prepared ingredients by cleaning and cutting vegetables and meat, cleaned dishes, stocked shelves and took orders.</p>
-          </li>
-          <li>
-            <p class="compact-head"><span><b>Cashier and Cleaner</b>, Debrodniks Donuts, Kitchener</span> <span class="when">Jul 2021–Nov 2022</span></p>
-            <p>Worked front-of-house as cashier, explained different donut flavours to customers and handled transactions, and cleaned trays and baking racks and organized the kitchen area.</p>
+          <li class="card" id="ontario-liberal" data-reveal style="--i:2">
+            <h4 class="card-title">Ontario Liberal Party Support Mapping</h4>
+            <p class="card-meta"><span class="card-place">2021 federal election</span> <span class="when">Nov 2024</span></p>
+            <p>Processed and visualized 2021 federal election results for each of Ontario’s electoral districts in QGIS. Created choropleth maps with statistical classification showing Liberal vote share ranging from 4.2% to 69.4%. Identified a strong urban-rural divide, with urban centers showing 50-60%+ support versus 20-30% in rural districts.</p>
+            <p class="card-link"><a href="https://drive.google.com/file/d/1zzKFSlAlNjh-VhcHPeLaNSW8D-erK1EL/view?usp=sharing"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>Map (PDF)<span class="visually-hidden">: Ontario Liberal support</span></a></p>
           </li>
         </ul>
       </div>
     </div>
   </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <ul role="list"><li>SQL</li><li>Python</li><li>pandas</li><li>NumPy</li><li>R</li><li>Excel</li><li>BigQuery</li><li>SQLite</li><li>Google Apps Script</li><li>Tableau</li><li>Power BI</li><li>ArcGIS Pro</li><li>QGIS</li><li>JavaScript</li><li>GitHub</li><li>Jupyter</li></ul>
+      <ul role="list"><li>SQL</li><li>Python</li><li>pandas</li><li>NumPy</li><li>R</li><li>Excel</li><li>BigQuery</li><li>SQLite</li><li>Google Apps Script</li><li>Tableau</li><li>Power BI</li><li>ArcGIS Pro</li><li>QGIS</li><li>JavaScript</li><li>GitHub</li><li>Jupyter</li></ul>
+    </div>
+  </div>
 
   <section class="section" id="skills" aria-labelledby="skills-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2 id="skills-title">Skills and education</h2>
       </div>
 
       <dl class="skills">
-        <div><dt>Analysis</dt><dd>SQL, Python (pandas, NumPy), R, Excel</dd></div>
-        <div><dt>Data engineering</dt><dd>BigQuery reporting tables and warehouse schemas, SQLite database design, Google Apps Script automation</dd></div>
-        <div><dt>Visualization</dt><dd>Tableau, Power BI, ArcGIS Pro, QGIS</dd></div>
-        <div><dt>Energy</dt><dd>Demand response, measurement and verification, utility billing data, smart meter data, degree-day modeling, grid carbon intensity</dd></div>
-        <div><dt>Web and tools</dt><dd>HTML, CSS, JavaScript, GitHub, Jupyter, Salesforce, Microsoft 365, Google Workspace</dd></div>
-        <div><dt>Languages</dt><dd>English and Japanese</dd></div>
+        <div class="card" data-reveal><dt>Analysis</dt><dd>SQL, Python (pandas, NumPy), R, Excel</dd></div>
+        <div class="card" data-reveal style="--i:1"><dt>Data engineering</dt><dd>BigQuery reporting tables and warehouse schemas, SQLite database design, Google Apps Script automation</dd></div>
+        <div class="card" data-reveal style="--i:2"><dt>Visualization</dt><dd>Tableau, Power BI, ArcGIS Pro, QGIS</dd></div>
+        <div class="card" data-reveal><dt>Energy</dt><dd>Demand response, measurement and verification, utility billing data, smart meter data, degree-day modeling, grid carbon intensity</dd></div>
+        <div class="card" data-reveal style="--i:1"><dt>Web and tools</dt><dd>HTML, CSS, JavaScript, GitHub, Jupyter, Salesforce, Microsoft 365, Google Workspace</dd></div>
+        <div class="card" data-reveal style="--i:2"><dt>Languages</dt><dd>English and Japanese</dd></div>
       </dl>
 
       <div class="subsection" id="education">
-        <h3 class="subsection-title">Education</h3>
-        <ul class="compact" role="list">
-          <li>
-            <p class="compact-head"><span><b>Bachelor of Environmental Studies, Geospatial Data Science <span class="nowrap">(Co-op)</span></b></span> <span class="when">Expected 2029</span></p>
-            <p>University of Waterloo, Waterloo, ON</p>
+        <h3 class="subsection-title" data-reveal>Education</h3>
+        <ul class="cards" role="list">
+          <li class="card card-wide" data-reveal>
+            <h4 class="card-title">Bachelor of Environmental Studies, Geospatial Data Science <span class="nowrap">(Co-op)</span></h4>
+            <p class="card-meta"><span class="card-place">University of Waterloo, Waterloo, ON</span> <span class="when">Expected 2029</span></p>
           </li>
         </ul>
       </div>
 
       <div class="subsection" id="certifications">
-        <h3 class="subsection-title">Certifications</h3>
-        <ul class="compact" role="list">
-          <li>
-            <p class="compact-head"><span><b>IBM Data Science Professional Certificate</b></span> <span class="when">Oct 2026</span></p>
-            <p>IBM, on Coursera. 12-course certificate covering the full data science toolkit: Python, SQL, and data visualization, through statistics, machine learning, and generative AI. Covered Pandas, NumPy, <span class="nowrap">Scikit-learn</span>, and Jupyter notebooks. <a href="https://www.credly.com/badges/a3c04f57-0add-4d9c-9899-dd240304f1b5/public_url">Verify on Credly</a></p>
+        <h3 class="subsection-title" data-reveal>Certifications</h3>
+        <ul class="cards cards-2" role="list">
+          <li class="card" data-reveal>
+            <h4 class="card-title">IBM Data Science Professional Certificate</h4>
+            <p class="card-meta"><span class="when">Oct 2026</span></p>
+            <p>IBM, on Coursera. 12-course certificate covering the full data science toolkit: Python, SQL, and data visualization, through statistics, machine learning, and generative AI. Covered Pandas, NumPy, <span class="nowrap">Scikit-learn</span>, and Jupyter notebooks.</p>
+            <p class="card-link"><a href="https://www.credly.com/badges/a3c04f57-0add-4d9c-9899-dd240304f1b5/public_url"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg>Verify on Credly</a></p>
           </li>
-          <li>
-            <p class="compact-head"><span><b>Google Data Analytics Professional Certificate</b></span> <span class="when">Aug 2025</span></p>
-            <p>Google, on Coursera. Eight-course program covering the full data analysis workflow: asking the right questions, then preparing, processing, analyzing, and sharing data. Covered spreadsheet formulas, SQL queries (filtering, joins, aggregate functions), data cleaning and integrity checks, R programming with the tidyverse and ggplot2, and Tableau dashboard design. Capstone case study is the <a href="#cyclistic">Cyclistic bike-share project</a> above. <a href="https://www.coursera.org/account/accomplishments/specialization/0KHISU4K8080">Verify on Coursera<span class="visually-hidden">: Google Data Analytics</span></a></p>
+          <li class="card" data-reveal style="--i:1">
+            <h4 class="card-title">Google Data Analytics Professional Certificate</h4>
+            <p class="card-meta"><span class="when">Aug 2025</span></p>
+            <p>Google, on Coursera. Eight-course program covering the full data analysis workflow: asking the right questions, then preparing, processing, analyzing, and sharing data. Covered spreadsheet formulas, SQL queries (filtering, joins, aggregate functions), data cleaning and integrity checks, R programming with the tidyverse and ggplot2, and Tableau dashboard design. Capstone case study is the <a href="#cyclistic">Cyclistic bike-share project</a> above.</p>
+            <p class="card-link"><a href="https://www.coursera.org/account/accomplishments/specialization/0KHISU4K8080"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg>Verify on Coursera<span class="visually-hidden">: Google Data Analytics</span></a></p>
           </li>
-          <li>
-            <p class="compact-head"><span><b>Python for Everybody Specialization</b></span> <span class="when">Aug 2025</span></p>
-            <p>University of Michigan, on Coursera. Five-course specialization building Python from the ground up: variables, loops, functions, and file handling, then data structures (lists, dictionaries, tuples) and basic object-oriented programming. Later courses covered pulling data from the web and APIs, parsing JSON and XML, and storing and querying data with SQLite. Capstone combined data retrieval, database storage, and visualization. <a href="https://www.coursera.org/account/accomplishments/verify/EIRDGEPFTA5B">Verify on Coursera<span class="visually-hidden">: Python for Everybody</span></a></p>
+          <li class="card" data-reveal>
+            <h4 class="card-title">Python for Everybody Specialization</h4>
+            <p class="card-meta"><span class="when">Aug 2025</span></p>
+            <p>University of Michigan, on Coursera. Five-course specialization building Python from the ground up: variables, loops, functions, and file handling, then data structures (lists, dictionaries, tuples) and basic object-oriented programming. Later courses covered pulling data from the web and APIs, parsing JSON and XML, and storing and querying data with SQLite. Capstone combined data retrieval, database storage, and visualization.</p>
+            <p class="card-link"><a href="https://www.coursera.org/account/accomplishments/verify/EIRDGEPFTA5B"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg>Verify on Coursera<span class="visually-hidden">: Python for Everybody</span></a></p>
           </li>
-          <li>
-            <p class="compact-head"><span><b>Build with AI: Create Custom Chatbots with n8n</b></span> <span class="when">Sep 2025</span></p>
+          <li class="card" data-reveal style="--i:1">
+            <h4 class="card-title">Build with AI: Create Custom Chatbots with n8n</h4>
+            <p class="card-meta"><span class="when">Sep 2025</span></p>
             <p>LinkedIn Learning. Built automated workflows in n8n’s visual, node-based builder, wiring together triggers, actions, and AI model nodes to design and test conversational chatbot logic end to end.</p>
           </li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-tint" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="about-title">Outside of work</h2>
-      </div>
-
-      <div class="about">
-        <div class="about-body">
-          <p>I’m Japanese-Canadian, speak Japanese at home, and plan to return to Japan after graduation. I’ve practiced karate since I was three, hold a second-degree black belt (Nidan) in <span class="nowrap">Goju-ryu</span> and now help coach at my dojo. I also love getting out into the mountains whenever I can.</p>
-          <div class="photos">
-            <figure style="--ar:0.9245">
-              <img src="assets/karate-shodan.jpg" width="1017" height="1100" loading="lazy" alt="Riko in a karate gi and black belt, holding a certificate beside an instructor in a black gi at the dojo.">
-              <figcaption>Karate: Nidan, <span class="nowrap">Goju-ryu</span></figcaption>
-            </figure>
-            <figure style="--ar:1.35">
-              <img src="assets/hike-2.jpg" width="1000" height="741" loading="lazy" alt="Three huge rock towers wrapped in cloud, with a hiker sitting on a boulder in front.">
-              <figcaption>Hiking in the Dolomites, Italy</figcaption>
-            </figure>
-            <figure style="--ar:0.7355">
-              <img src="assets/hike-4.jpg" width="809" height="1100" loading="lazy" alt="Three hikers standing beside a metal summit cross on a rocky peak.">
-              <figcaption>Tofana di Mezzo summit, 3,244&nbsp;m</figcaption>
-            </figure>
-            <figure style="--ar:1.3282">
-              <img src="assets/hike-1.jpg" width="1461" height="1100" loading="lazy" alt="Riko sitting on top of a rock pillar, with jagged grey peaks and big white clouds behind.">
-              <figcaption>Auronzo di Cadore, Italy</figcaption>
-            </figure>
-            <figure style="--ar:0.7491">
-              <img src="assets/hike-3.jpg" width="824" height="1100" loading="lazy" alt="A green valley seen from a high trail, with pink wildflowers in the foreground.">
-              <figcaption>Hiking in Switzerland</figcaption>
-            </figure>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -511,14 +573,29 @@
 
 <footer class="site-footer" id="contact">
   <div class="wrap">
+    <p class="footer-name" translate="no">Riko Miyagi <span class="footer-kanji" lang="ja">宮城利光</span></p>
     <h2 class="footer-title">Open to <span class="nowrap">co-ops</span> and internships of any term or length.</h2>
-    <ul class="footer-links" role="list">
-      <li><a class="email" href="mailto:rmiyagi@uwaterloo.ca">rmiyagi@uwaterloo.ca</a></li>
-      <li><a href="https://www.linkedin.com/in/rikomiyagi">LinkedIn</a></li>
-      <li><a href="https://github.com/riko-miyagi">GitHub</a></li>
-      <li><a href="resume.pdf">Résumé (PDF)</a></li>
-    </ul>
-    <p class="colophon">Set in Libre Franklin. Chart data from Ember.</p>
+    <div class="footer-cols">
+      <div>
+        <h3>Contact</h3>
+        <ul class="footer-links" role="list">
+          <li><a class="email" href="mailto:rmiyagi@uwaterloo.ca">rmiyagi@uwaterloo.ca</a></li>
+          <li><a href="https://www.linkedin.com/in/rikomiyagi">LinkedIn</a></li>
+          <li><a href="https://github.com/riko-miyagi">GitHub</a></li>
+          <li><a href="resume.pdf">Résumé (PDF)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>On this page</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="colophon">Set in Fraunces and Libre Franklin. Chart data from Ember, the Japan Meteorological Agency and the Agency for Natural Resources and Energy.</p>
   </div>
 </footer>
 </body>
