@@ -379,6 +379,10 @@ a {
 /* The snow card's stripes sit under its summary, beside the scatter. (They take the links'
    row: that card has no links while its repo is private.) */
 .project-stripes { grid-column: 1 / span 5; grid-row: 3; align-self: start; margin-top: var(--space-m); }
+/* Its typical year runs the full width under both, above the datasheet. */
+.project:has(> .project-flow) { grid-template-rows: auto auto 1fr auto auto; }
+.project-flow { grid-column: 1 / -1; grid-row: 4; margin-top: var(--space-l); }
+.project:has(> .project-flow) > .sheet { grid-row: 5; }
 
 .project h3 { font-size: var(--step-2); }
 .project-meta { margin-top: var(--space-3xs); font-size: var(--step--1); color: var(--ink-3); }
@@ -733,6 +737,171 @@ details[open] summary::before { transform: rotate(45deg); }
   .key-edges > span + span .unit { display: none; }
 }
 
+/* Typical year (the snow project): snow on the ground, a snow-fed river and hydropower in
+   three rows on one October-to-September calendar, the colours of the README's animation.
+   Without site.js it shows the whole year. site.js plays the year once in view: --sweep
+   moves the line, the curves are uncovered up to it and each month's bar rises in its
+   month. At rest the rows are a slider over the days. */
+.chart-power {
+  --snow: #84b9f3;
+  --river: #257de0;
+  --power: var(--series-2);
+  --sweep: 0%;
+  container-type: inline-size;
+}
+.chart-power [data-row="snow"] { --c: var(--snow); }
+.chart-power [data-row="flow"] { --c: var(--river); }
+.chart-power [data-row="power"] { --c: var(--power); }
+
+/* The caption above the rows changes with the seasons. All of them share one grid cell, so
+   the rows below stay put whichever is showing; so do the button's labels. */
+.power-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-m);
+  margin-top: var(--space-s);
+}
+.power-captions { display: grid; flex: 1 1 18rem; font-weight: var(--medium); }
+.power-captions > p { grid-area: 1 / 1; }
+.power-captions.is-stacked > p:not(.is-on) { visibility: hidden; }
+
+.power-play {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--medium);
+  line-height: 1;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.power-play[hidden] { display: none; }
+.power-play::after { content: ""; position: absolute; inset: -0.25rem; }
+.power-play:focus-visible { border-radius: 999px; }
+.power-play svg { width: 0.75rem; height: 0.75rem; fill: currentColor; }
+.power-labels { display: grid; justify-items: start; }
+.power-labels > span { grid-area: 1 / 1; white-space: nowrap; }
+.power-labels > span:not(.is-on) { visibility: hidden; }
+
+.power-plot { position: relative; margin-top: var(--space-m); font-size: var(--step--1); }
+.power-row + .power-row { margin-top: var(--space-s); }
+
+/* A row's title and unit, with its readout at the right: its peak at rest, the day under
+   the line while it moves. Narrow charts put the readout on a line of its own. */
+.row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-s);
+  margin-bottom: var(--space-xs);
+  line-height: 1.4;
+}
+.row-title span { color: var(--ink-3); }
+.row-value { display: grid; justify-items: end; flex: none; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row-value > span { grid-area: 1 / 1; }
+.row-value .live, .chart-power.is-live .row-value .rest { visibility: hidden; }
+.chart-power.is-live .row-value .live { visibility: visible; }
+@container (max-width: 38rem) {
+  .row-head { display: block; }
+  .row-value { justify-items: start; }
+}
+
+.row-plot {
+  position: relative;
+  height: clamp(4.5rem, 12cqw, 7rem);
+  margin-left: var(--plot-left);
+}
+.row-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.row-grid path { fill: none; stroke-width: 1; }
+.row-grid .monthline { stroke: var(--paper-3); }
+.row-grid .gridline { stroke: var(--line); }
+.row-grid .baseline { stroke: var(--line-2); }
+.row-data .area { fill: var(--c); fill-opacity: 0.3; }
+.chart-power [data-row="flow"] .area { fill-opacity: 0.1; }
+.row-data .line { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+
+/* Bars rise out of a clip at the baseline, keeping their rounded tops; the months' 2px gaps
+   stay 2px at any width. */
+.bars {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: end;
+  clip-path: inset(-6px -6px 0 -6px);
+}
+.bar { height: var(--h); margin-inline: 1px; border-radius: 4px 4px 0 0; background: var(--c); }
+.bar.is-on { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+.peak-dot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+.power-months {
+  position: relative;
+  display: grid;
+  margin-left: var(--plot-left);
+  padding-top: 0.375rem;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+/* Each name is only as wide as its text, so site.js can hide the ones under the date. */
+.power-months > span:not(.power-date) { justify-self: center; }
+.chart-power.is-live .power-months > .is-under { visibility: hidden; }
+/* Narrow charts label every other month, a size smaller, so 「10月」 and 「12月」 stay apart. */
+@container (max-width: 34rem) {
+  .power-months { font-size: 0.8125rem; }
+  .power-months > span:nth-child(even):not(.power-date) { visibility: hidden; }
+}
+
+/* The moving parts, shown while the year plays or the pointer is on it. */
+.power-scrub { position: absolute; inset: 0; z-index: 2; touch-action: pan-y pinch-zoom; }
+.power-scrub:focus-visible { outline-offset: 6px; border-radius: 4px; }
+.chart-power .crosshair { left: var(--sweep); transform: translateX(-0.5px); }
+.chart-power .marker { left: var(--sweep); top: var(--y); background: var(--c); }
+.power-date {
+  position: absolute;
+  top: calc(0.375rem - 1px);
+  left: 0;
+  padding-inline: 0.375rem;
+  border: 1px solid transparent; /* visible in Windows high contrast */
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: var(--medium);
+  font-variant-numeric: tabular-nums;
+}
+.chart-power :is(.crosshair, .marker, .power-date) { display: none; }
+.chart-power.is-live :is(.crosshair, .marker, .power-date) { display: block; }
+.chart-power.is-playing .peak-dot { visibility: hidden; }
+.chart-power.is-playing .row-data { clip-path: inset(-4px calc(100% - var(--sweep)) -4px -4px); }
+
 /* ---------- Footer ---------- */
 
 /* Light text on dark gets a little more line-height and looser tracking than on paper. */
@@ -777,7 +946,7 @@ details[open] summary::before { transform: rotate(45deg); }
   a:hover { color: var(--r5); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
   .skip-link:hover, .button:hover { color: var(--paper); }
   .wordmark:hover { color: var(--ink); }
-  .lang-switch:hover { color: var(--ink); border-color: var(--ink-3); background: var(--paper-2); }
+  .lang-switch:hover, .power-play:hover { color: var(--ink); border-color: var(--ink-3); background: var(--paper-2); }
   .site-nav a:hover { color: var(--ink); box-shadow: inset 0 -2px 0 var(--line-2); }
   .site-nav a[aria-current="true"]:hover { box-shadow: inset 0 -2px 0 var(--r4); }
   .button:hover { background: var(--ink); }
@@ -802,7 +971,7 @@ details[open] summary::before { transform: rotate(45deg); }
   .skills dd { margin-top: var(--space-3xs); }
 
   .project { display: flex; flex-direction: column; gap: var(--space-m); }
-  .project-summary, .project .links, .project-stripes, .sheet { margin-top: 0; }
+  .project-summary, .project .links, .project-stripes, .project-flow, .sheet { margin-top: 0; }
   /* Full width in the column. Shrunk to its content, the stripes chart would have no width,
      since a size container's content doesn't size it. */
   .project-stripes { align-self: stretch; }
@@ -910,7 +1079,7 @@ details[open] summary::before { transform: rotate(45deg); }
 /* Longer paragraphs keep ordinary Japanese breaking (any character, with kinsoku rules);
    link labels stay whole. The intro breaks by phrase only where its lines are long enough
    not to turn ragged. */
-:root:lang(ja) :is(h2, h3, .hero-role, .hero-study, .footer-title, .section-head p, .chart-title, .axis-title, .compact-head, .entry-meta, dt, .skills dd, .sheet dd, figcaption) {
+:root:lang(ja) :is(h2, h3, .hero-role, .hero-study, .footer-title, .section-head p, .chart-title, .axis-title, .compact-head, .entry-meta, dt, .skills dd, .sheet dd, figcaption, .power-captions) {
   word-break: auto-phrase;
 }
 @media (min-width: 48rem) {
@@ -950,7 +1119,8 @@ details[open] summary::before { transform: rotate(45deg); }
 /* Windows high contrast replaces backgrounds and drops shadows, which would erase the
    chart's keys and markers and the nav's current-section underline. */
 @media (forced-colors: active) {
-  .chart-legend i, .tip td i, .marker, .dot, .stripe, .key-bar i { forced-color-adjust: none; }
+  .chart-legend i, .tip td i, .marker, .dot, .stripe, .key-bar i, .row-data, .bar, .peak-dot { forced-color-adjust: none; }
+  .bar.is-on { outline-color: Highlight; }
   .stripe.is-on { outline-color: Highlight; }
   .crosshair { background: CanvasText; }
   .site-nav a[aria-current="true"] { text-decoration: underline 2px; text-underline-offset: 0.4em; }
@@ -958,7 +1128,7 @@ details[open] summary::before { transform: rotate(45deg); }
 
 @media print {
   @page { margin: 1.5cm; }
-  .site-header, .skip-link, .tip, details summary, .button, .hero-actions li:has(> .button) { display: none; }
+  .site-header, .skip-link, .tip, details summary, .button, .hero-actions li:has(> .button), .power-play { display: none; }
   .section { padding-block: var(--space-xl) 0; }
 
   /* Keep headings with what follows, and figures and rows whole, but let long blocks
@@ -966,8 +1136,8 @@ details[open] summary::before { transform: rotate(45deg); }
   h2, h3, .section-head, .project-head, .subsection-title { break-after: avoid; }
   figure, .chart, .sheet > div, .entry-meta, .compact li, .bullets li { break-inside: avoid; }
 
-  /* Browsers leave out backgrounds when printing, and the stripes are backgrounds. */
-  .stripe, .key-bar i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Browsers leave out backgrounds when printing, and the stripes and bars are backgrounds. */
+  .stripe, .key-bar i, .bar, .peak-dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   /* The phone layout's swipe strip would clip photos on paper; wrap them instead. */
   .photos { overflow: visible; flex-wrap: wrap; margin-inline: 0; padding-inline: 0; }
