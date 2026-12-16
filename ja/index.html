@@ -103,7 +103,8 @@
               <h3 id="p-snow">信濃川流域の積雪と水力発電の分析</h3>
               <p class="project-meta"><time datetime="2026-12">2026年12月</time></p>
             </header>
-            <div class="project-stripes">
+            <div class="project-media project-charts" data-tabs="このプロジェクトのグラフ">
+              <div class="chart-panel" data-tab="降雪量">
 <!-- snow-stripes:start -->
 <figure class="chart chart-stripes" data-stripes>
   <figcaption>
@@ -207,65 +208,8 @@
   </details>
 </figure>
 <!-- snow-stripes:end -->
-            </div>
-            <div class="project-media">
-<!-- snow-chart:start -->
-<figure class="chart chart-scatter" data-scatter>
-  <figcaption>
-    <p class="chart-title">雪の多い冬の翌春は、新潟県の<span class="nowrap">水力発電量が多い</span></p>
-    <p class="chart-sub">3〜5月の水力発電量（GWh）と<span class="nowrap">前の冬の最深積雪</span>。1点が1年の春（2017〜2026年）</p>
-  </figcaption>
-  <div class="chart-plot">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path class="gridline" d="M0 75H100M0 50H100M0 25H100M0 0H100" vector-effect="non-scaling-stroke"/>
-          <path class="baseline" d="M0 100H100" vector-effect="non-scaling-stroke"/>
-          <path class="fit" d="M8.32 82.01L93.34 25.28" vector-effect="non-scaling-stroke"/>
-        </svg>
-        <span class="ref-line" style="--x:66.67%"></span>
-        <span class="ref-label" style="--x:66.67%" aria-hidden="true">例年並み</span>
-        <span class="tick-y" style="--y:100%" aria-hidden="true">2,100</span><span class="tick-y" style="--y:75%" aria-hidden="true">2,200</span><span class="tick-y" style="--y:50%" aria-hidden="true">2,300</span><span class="tick-y" style="--y:25%" aria-hidden="true">2,400</span><span class="tick-y" style="--y:0%" aria-hidden="true">2,500</span>
-        <span class="tick-x" style="--x:0%" aria-hidden="true">20</span><span class="tick-x minor" style="--x:16.67%" aria-hidden="true">40</span><span class="tick-x" style="--x:33.33%" aria-hidden="true">60</span><span class="tick-x minor" style="--x:50%" aria-hidden="true">80</span><span class="tick-x" style="--x:66.67%" aria-hidden="true">100</span><span class="tick-x minor" style="--x:83.33%" aria-hidden="true">120</span><span class="tick-x" style="--x:100%" aria-hidden="true">140</span>
-        <span class="dot" data-year="2017" style="--x:52.96%;--y:91.25%"></span>
-        <span class="dot" data-year="2018" style="--x:80.17%;--y:19.81%"></span>
-        <span class="dot" data-year="2019" style="--x:39.01%;--y:67.86%"></span>
-        <span class="dot" data-year="2020" style="--x:8.32%;--y:61.49%"></span>
-        <span class="dot" data-year="2021" style="--x:87.12%;--y:11.24%"></span>
-        <span class="dot" data-year="2022" style="--x:93.34%;--y:18.36%"></span>
-        <span class="dot" data-year="2023" style="--x:61.7%;--y:30.2%"></span>
-        <span class="dot" data-year="2024" style="--x:21.88%;--y:77.88%"></span>
-        <span class="dot" data-year="2025" style="--x:87.4%;--y:45.42%"></span>
-        <span class="dot" data-year="2026" style="--x:73.6%;--y:48.09%"></span>
-        <span class="dot-label right" style="--x:8.32%;--y:61.49%" aria-hidden="true">2020</span><span class="dot-label right" style="--x:93.34%;--y:18.36%" aria-hidden="true">2022</span>
-  </div>
-  <p class="axis-title">前の冬の最深積雪<span class="nowrap">（例年の冬に対する%）</span></p>
-  <div class="tip" hidden aria-hidden="true"></div>
-  <p class="chart-foot">直線は回帰直線（相関係数r&nbsp;=&nbsp;0.72）。水力発電量は新潟県全体の値で、揚水発電を含みます。10年分のみのため、目安としてご覧ください。気象庁、資源エネルギー庁のデータをもとに作成</p>
-  <details class="chart-table">
-    <summary>データを表で見る</summary>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="新潟県の積雪と春の水力発電量のデータ">
-          <table class="data-table">
-            <caption>前の冬の最深積雪（流域内の新潟県の気象観測所ごとに例年［中央値］に対する割合を求め、平均した値）と、3〜5月の新潟県の水力発電量</caption>
-            <thead><tr><th scope="col">春</th><th scope="col">前の冬の最深積雪（例年に対する%）</th><th scope="col">3〜5月の水力発電量（GWh）</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">2017</th><td data-v="83.56">84</td><td data-v="2135.01">2,135</td></tr>
-              <tr><th scope="row">2018</th><td data-v="116.21">116</td><td data-v="2420.77">2,421</td></tr>
-              <tr><th scope="row">2019</th><td data-v="66.82">67</td><td data-v="2228.55">2,229</td></tr>
-              <tr><th scope="row">2020</th><td data-v="29.98">30</td><td data-v="2254.06">2,254</td></tr>
-              <tr><th scope="row">2021</th><td data-v="124.54">125</td><td data-v="2455.02">2,455</td></tr>
-              <tr><th scope="row">2022</th><td data-v="132.01">132</td><td data-v="2426.56">2,427</td></tr>
-              <tr><th scope="row">2023</th><td data-v="94.04">94</td><td data-v="2379.21">2,379</td></tr>
-              <tr><th scope="row">2024</th><td data-v="46.26">46</td><td data-v="2188.48">2,188</td></tr>
-              <tr><th scope="row">2025</th><td data-v="124.88">125</td><td data-v="2318.33">2,318</td></tr>
-              <tr><th scope="row">2026</th><td data-v="108.32">108</td><td data-v="2307.64">2,308</td></tr>
-            </tbody>
-          </table>
-    </div>
-  </details>
-</figure>
-<!-- snow-chart:end -->
-            </div>
-            <p class="project-summary">冬の積雪量から、信濃川流域の春の河川流量や、新潟県・長野県の水力発電量を予測できるかを検証します。</p>
-            <div class="project-flow">
+              </div>
+              <div class="chart-panel" data-tab="平均的な1年">
 <!-- snow-power:start -->
 <figure class="chart chart-power" data-power>
   <figcaption>
@@ -347,7 +291,65 @@
   </details>
 </figure>
 <!-- snow-power:end -->
+              </div>
+              <div class="chart-panel" data-tab="水力発電">
+<!-- snow-chart:start -->
+<figure class="chart chart-scatter" data-scatter>
+  <figcaption>
+    <p class="chart-title">雪の多い冬の翌春は、新潟県の<span class="nowrap">水力発電量が多い</span></p>
+    <p class="chart-sub">3〜5月の水力発電量（GWh）と<span class="nowrap">前の冬の最深積雪</span>。1点が1年の春（2017〜2026年）</p>
+  </figcaption>
+  <div class="chart-plot">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="gridline" d="M0 75H100M0 50H100M0 25H100M0 0H100" vector-effect="non-scaling-stroke"/>
+          <path class="baseline" d="M0 100H100" vector-effect="non-scaling-stroke"/>
+          <path class="fit" d="M8.32 82.01L93.34 25.28" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <span class="ref-line" style="--x:66.67%"></span>
+        <span class="ref-label" style="--x:66.67%" aria-hidden="true">例年並み</span>
+        <span class="tick-y" style="--y:100%" aria-hidden="true">2,100</span><span class="tick-y" style="--y:75%" aria-hidden="true">2,200</span><span class="tick-y" style="--y:50%" aria-hidden="true">2,300</span><span class="tick-y" style="--y:25%" aria-hidden="true">2,400</span><span class="tick-y" style="--y:0%" aria-hidden="true">2,500</span>
+        <span class="tick-x" style="--x:0%" aria-hidden="true">20</span><span class="tick-x minor" style="--x:16.67%" aria-hidden="true">40</span><span class="tick-x" style="--x:33.33%" aria-hidden="true">60</span><span class="tick-x minor" style="--x:50%" aria-hidden="true">80</span><span class="tick-x" style="--x:66.67%" aria-hidden="true">100</span><span class="tick-x minor" style="--x:83.33%" aria-hidden="true">120</span><span class="tick-x" style="--x:100%" aria-hidden="true">140</span>
+        <span class="dot" data-year="2017" style="--x:52.96%;--y:91.25%"></span>
+        <span class="dot" data-year="2018" style="--x:80.17%;--y:19.81%"></span>
+        <span class="dot" data-year="2019" style="--x:39.01%;--y:67.86%"></span>
+        <span class="dot" data-year="2020" style="--x:8.32%;--y:61.49%"></span>
+        <span class="dot" data-year="2021" style="--x:87.12%;--y:11.24%"></span>
+        <span class="dot" data-year="2022" style="--x:93.34%;--y:18.36%"></span>
+        <span class="dot" data-year="2023" style="--x:61.7%;--y:30.2%"></span>
+        <span class="dot" data-year="2024" style="--x:21.88%;--y:77.88%"></span>
+        <span class="dot" data-year="2025" style="--x:87.4%;--y:45.42%"></span>
+        <span class="dot" data-year="2026" style="--x:73.6%;--y:48.09%"></span>
+        <span class="dot-label right" style="--x:8.32%;--y:61.49%" aria-hidden="true">2020</span><span class="dot-label right" style="--x:93.34%;--y:18.36%" aria-hidden="true">2022</span>
+  </div>
+  <p class="axis-title">前の冬の最深積雪<span class="nowrap">（例年の冬に対する%）</span></p>
+  <div class="tip" hidden aria-hidden="true"></div>
+  <p class="chart-foot">直線は回帰直線（相関係数r&nbsp;=&nbsp;0.72）。水力発電量は新潟県全体の値で、揚水発電を含みます。10年分のみのため、目安としてご覧ください。気象庁、資源エネルギー庁のデータをもとに作成</p>
+  <details class="chart-table">
+    <summary>データを表で見る</summary>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="新潟県の積雪と春の水力発電量のデータ">
+          <table class="data-table">
+            <caption>前の冬の最深積雪（流域内の新潟県の気象観測所ごとに例年［中央値］に対する割合を求め、平均した値）と、3〜5月の新潟県の水力発電量</caption>
+            <thead><tr><th scope="col">春</th><th scope="col">前の冬の最深積雪（例年に対する%）</th><th scope="col">3〜5月の水力発電量（GWh）</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2017</th><td data-v="83.56">84</td><td data-v="2135.01">2,135</td></tr>
+              <tr><th scope="row">2018</th><td data-v="116.21">116</td><td data-v="2420.77">2,421</td></tr>
+              <tr><th scope="row">2019</th><td data-v="66.82">67</td><td data-v="2228.55">2,229</td></tr>
+              <tr><th scope="row">2020</th><td data-v="29.98">30</td><td data-v="2254.06">2,254</td></tr>
+              <tr><th scope="row">2021</th><td data-v="124.54">125</td><td data-v="2455.02">2,455</td></tr>
+              <tr><th scope="row">2022</th><td data-v="132.01">132</td><td data-v="2426.56">2,427</td></tr>
+              <tr><th scope="row">2023</th><td data-v="94.04">94</td><td data-v="2379.21">2,379</td></tr>
+              <tr><th scope="row">2024</th><td data-v="46.26">46</td><td data-v="2188.48">2,188</td></tr>
+              <tr><th scope="row">2025</th><td data-v="124.88">125</td><td data-v="2318.33">2,318</td></tr>
+              <tr><th scope="row">2026</th><td data-v="108.32">108</td><td data-v="2307.64">2,308</td></tr>
+            </tbody>
+          </table>
+    </div>
+  </details>
+</figure>
+<!-- snow-chart:end -->
+              </div>
             </div>
+            <p class="project-summary">冬の積雪量から、信濃川流域の春の河川流量や、新潟県・長野県の水力発電量を予測できるかを検証します。</p>
             <dl class="sheet">
               <div><dt>データ</dt><dd>気象庁の15地点の日別気象データ、国土交通省の4観測所の日流量、資源エネルギー庁の都道府県別の<span class="nowrap">月間水力発電量</span>。<span class="nowrap">1960〜2026年</span>の計約165万件</dd></div>
               <div><dt>手法</dt><dd>Pythonのパイプラインで元データをすべて検証してからDuckDBに格納。<span class="nowrap">Mann-Kendall</span>検定とSenの傾きによるトレンド解析、並べ替え検定による相関の評価。単体テストをプッシュのたびに自動実行</dd></div>

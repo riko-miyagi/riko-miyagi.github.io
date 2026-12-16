@@ -376,13 +376,31 @@ a {
 .project-summary { grid-column: 1 / span 5; grid-row: 2; margin-top: var(--space-s); color: var(--ink-2); }
 .project .links { grid-column: 1 / span 5; grid-row: 3; align-self: start; }
 .project-media { grid-column: 6 / -1; grid-row: 1 / span 3; }
-/* The snow card's stripes sit under its summary, beside the scatter. (They take the links'
-   row: that card has no links while its repo is private.) */
-.project-stripes { grid-column: 1 / span 5; grid-row: 3; align-self: start; margin-top: var(--space-m); }
-/* Its typical year runs the full width under both, above the datasheet. */
-.project:has(> .project-flow) { grid-template-rows: auto auto 1fr auto auto; }
-.project-flow { grid-column: 1 / -1; grid-row: 4; margin-top: var(--space-l); }
-.project:has(> .project-flow) > .sheet { grid-row: 5; }
+/* The snow card's three charts share its media panel, one at a time (site.js adds the tabs),
+   so the card is about as tall as the others. Without the script they follow one another. */
+.chart-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-m);
+  margin-bottom: var(--space-s);
+  border-bottom: 1px solid var(--line);
+}
+.chart-tabs button {
+  margin-bottom: -1px; /* the current tab's underline covers the list's border */
+  padding: 0.625rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: var(--medium);
+  white-space: nowrap;
+  color: var(--ink-2);
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 transparent;
+  transition: color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.chart-tabs [aria-selected="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--r4); }
+.chart-panel + .chart-panel { margin-top: var(--space-m); }
 
 .project h3 { font-size: var(--step-2); }
 .project-meta { margin-top: var(--space-3xs); font-size: var(--step--1); color: var(--ink-3); }
@@ -758,7 +776,7 @@ details[open] summary::before { transform: rotate(45deg); }
 .power-now {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline; /* the button lines up with the caption's first line, whichever shows */
   justify-content: space-between;
   gap: var(--space-2xs) var(--space-m);
   margin-top: var(--space-s);
@@ -797,7 +815,8 @@ details[open] summary::before { transform: rotate(45deg); }
 .power-row + .power-row { margin-top: var(--space-s); }
 
 /* A row's title and unit, with its readout at the right: its peak at rest, the day under
-   the line while it moves. Narrow charts put the readout on a line of its own. */
+   the line while it moves. Narrow charts put the readout on a line of its own: below 36rem,
+   since the widest English head (the snow row on its widest day) needs about 35rem. */
 .row-head {
   display: flex;
   align-items: baseline;
@@ -811,7 +830,7 @@ details[open] summary::before { transform: rotate(45deg); }
 .row-value > span { grid-area: 1 / 1; }
 .row-value .live, .chart-power.is-live .row-value .rest { visibility: hidden; }
 .chart-power.is-live .row-value .live { visibility: visible; }
-@container (max-width: 38rem) {
+@container (max-width: 36rem) {
   .row-head { display: block; }
   .row-value { justify-items: start; }
 }
@@ -949,6 +968,8 @@ details[open] summary::before { transform: rotate(45deg); }
   .lang-switch:hover, .power-play:hover { color: var(--ink); border-color: var(--ink-3); background: var(--paper-2); }
   .site-nav a:hover { color: var(--ink); box-shadow: inset 0 -2px 0 var(--line-2); }
   .site-nav a[aria-current="true"]:hover { box-shadow: inset 0 -2px 0 var(--r4); }
+  .chart-tabs button:hover { color: var(--ink); box-shadow: inset 0 -2px 0 var(--line-2); }
+  .chart-tabs [aria-selected="true"]:hover { box-shadow: inset 0 -2px 0 var(--r4); }
   .button:hover { background: var(--ink); }
   .compact-head a:hover { color: var(--r5); text-decoration-color: currentColor; }
   details summary:hover { color: var(--r5); }
@@ -971,10 +992,7 @@ details[open] summary::before { transform: rotate(45deg); }
   .skills dd { margin-top: var(--space-3xs); }
 
   .project { display: flex; flex-direction: column; gap: var(--space-m); }
-  .project-summary, .project .links, .project-stripes, .project-flow, .sheet { margin-top: 0; }
-  /* Full width in the column. Shrunk to its content, the stripes chart would have no width,
-     since a size container's content doesn't size it. */
-  .project-stripes { align-self: stretch; }
+  .project-summary, .project .links, .sheet { margin-top: 0; }
   .project-summary { max-width: 68ch; }
   .sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-s); }
 }
@@ -1054,11 +1072,12 @@ details[open] summary::before { transform: rotate(45deg); }
   .photos figure { width: calc(var(--ar) * min(52vh, 20rem, 80vw)); }
 }
 
-/* The narrowest phones (up to 360px): the nav fits on one line, and the event label
-   drops a word so it stays inside the chart. */
+/* The narrowest phones (up to 360px): the nav and the snow card's chart tabs fit on one
+   line, and the event label drops a word so it stays inside the chart. */
 @media (max-width: 22.5rem) {
   .site-nav ul { gap: 0 var(--space-xs); }
-  .site-nav a { font-size: 0.9375rem; }
+  .site-nav a, .chart-tabs button { font-size: 0.9375rem; }
+  .chart-tabs { column-gap: 1rem; }
   .event-more { display: none; }
 }
 
@@ -1123,7 +1142,7 @@ details[open] summary::before { transform: rotate(45deg); }
   .bar.is-on { outline-color: Highlight; }
   .stripe.is-on { outline-color: Highlight; }
   .crosshair { background: CanvasText; }
-  .site-nav a[aria-current="true"] { text-decoration: underline 2px; text-underline-offset: 0.4em; }
+  .site-nav a[aria-current="true"], .chart-tabs [aria-selected="true"] { text-decoration: underline 2px; text-underline-offset: 0.4em; }
 }
 
 @media print {
@@ -1135,6 +1154,10 @@ details[open] summary::before { transform: rotate(45deg); }
      such as a whole project split across pages instead of leaving half-empty ones. */
   h2, h3, .section-head, .project-head, .subsection-title { break-after: avoid; }
   figure, .chart, .sheet > div, .entry-meta, .compact li, .bullets li { break-inside: avoid; }
+
+  /* Paper can't switch tabs, so every chart prints. */
+  .chart-tabs { display: none; }
+  .chart-panel[hidden] { display: block; }
 
   /* Browsers leave out backgrounds when printing, and the stripes and bars are backgrounds. */
   .stripe, .key-bar i, .bar, .peak-dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

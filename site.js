@@ -6,6 +6,7 @@
 // 4. So do the snow stripes, one winter per stripe.
 // 5. The snow project's typical year plays once when it comes into view, with a button to
 //    pause and play it again, and its rows become a slider over the days.
+// 6. The snow card's three charts get tabs, so one shows at a time.
 (() => {
   'use strict';
 
@@ -597,6 +598,9 @@
     });
     document.addEventListener('pointerdown', (e) => { if (!chart.contains(e.target)) clear(); });
     window.addEventListener('beforeprint', () => { toRest(); clear(); });
+    // Its tab closed while it plays: back to rest, rather than playing out of sight.
+    const panel = chart.closest('[data-tab]');
+    if (panel) panel.addEventListener('panel-hide', () => { toRest(); clear(); });
     // The date under the line is placed in pixels, so it follows the chart's width.
     if ('ResizeObserver' in window) {
       new ResizeObserver(() => {
@@ -614,5 +618,54 @@
       }, { threshold: 0.6 });
       view.observe(plot);
     }
+  });
+
+  /* Chart tabs: a card's charts, one at a time. Each panel's data-tab names its tab, and the
+     list is named by data-tabs. Clicking a tab shows its chart; the arrow keys, Home and End
+     move between the tabs, as in the ARIA tabs pattern. A typical year opened for the first
+     time plays then, once in view, as it would have on the page. */
+  document.querySelectorAll('[data-tabs]').forEach((box, n) => {
+    const panels = [...box.children].filter((p) => p.dataset.tab);
+    if (panels.length < 2) return;
+    const base = (box.closest('[id]') || {}).id || `charts-${n}`;
+    const list = make('div', 'chart-tabs');
+    list.setAttribute('role', 'tablist');
+    list.setAttribute('aria-label', box.dataset.tabs);
+    const tabs = panels.map((p, k) => {
+      const tab = list.appendChild(make('button', '', p.dataset.tab));
+      tab.type = 'button';
+      tab.id = `${base}-tab-${k}`;
+      if (!p.id) p.id = `${base}-panel-${k}`;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', p.id);
+      p.setAttribute('role', 'tabpanel');
+      p.setAttribute('aria-labelledby', tab.id);
+      return tab;
+    });
+    const show = (k) => {
+      tabs.forEach((t, i) => {
+        t.setAttribute('aria-selected', String(i === k));
+        t.tabIndex = i === k ? 0 : -1;
+        if (panels[i].hidden === (i !== k)) return;
+        panels[i].hidden = i !== k;
+        if (i !== k) panels[i].dispatchEvent(new Event('panel-hide'));
+      });
+    };
+    const STEPS = { ArrowLeft: -1, ArrowRight: 1 };
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => show(k));
+      t.addEventListener('keydown', (e) => {
+        let i;
+        if (e.key === 'Home') i = 0;
+        else if (e.key === 'End') i = tabs.length - 1;
+        else if (STEPS[e.key]) i = (k + STEPS[e.key] + tabs.length) % tabs.length;
+        else return;
+        e.preventDefault();
+        show(i);
+        tabs[i].focus();
+      });
+    });
+    box.prepend(list);
+    show(0);
   });
 })();
