@@ -3,6 +3,7 @@
 //    that same section in the other language.
 // 2. The grid carbon chart gets a crosshair and tooltip, read from its own data table.
 // 3. The snow chart's dots get a tooltip, also read from its own data table.
+// 4. So do the snow stripes, one winter per stripe.
 (() => {
   'use strict';
 
@@ -41,6 +42,22 @@
       snow: 'Deepest snow', hydro: 'Hydro, Mar–May',
       snowValue: (v) => `${v}% of typical`, hydroValue: (v) => `${v} GWh`,
       values: (y, s, h) => `Spring ${y}: deepest snow the winter before ${s}% of typical, hydro generation ${h} GWh`,
+    };
+
+  // And for the snow stripes: one winter at a time, named by its two years.
+  const yy = (y) => String(y + 1).slice(2);
+  const STRIPES = document.documentElement.lang === 'ja'
+    ? {
+      label: '冬ごとの降雪量（例年との比較）',
+      winter: (y) => `${y}/${yy(y)}年の冬`,
+      snow: '降雪量', value: (v) => `例年の${v}%`,
+      values: (y, v, n) => `${y}/${yy(y)}年の冬：降雪量は例年の${v}%（${n}か所の平均）`,
+    }
+    : {
+      label: 'Snowfall each winter, compared with a typical winter',
+      winter: (y) => `Winter ${y}–${yy(y)}`,
+      snow: 'Snowfall', value: (v) => `${v}% of typical`,
+      values: (y, v, n) => `Winter ${y}–${yy(y)}: ${v}% of a typical winter’s snowfall, averaged over ${n} stations`,
     };
 
   const KEYS = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -5, PageUp: 5, Home: -Infinity, End: Infinity };
@@ -227,6 +244,70 @@
 
     plot.addEventListener('pointermove', point);
     plot.addEventListener('pointerdown', point);
+    plot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') clear(); });
+    plot.addEventListener('focus', () => { if (plot.matches(':focus-visible')) render(current); });
+    plot.addEventListener('blur', clear);
+    plot.addEventListener('keydown', (e) => {
+      const step = KEYS[e.key];
+      if (step === undefined) return;
+      e.preventDefault();
+      render(Math.min(rows.length - 1, Math.max(0, current + step)));
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') clear(); });
+    document.addEventListener('pointerdown', (e) => { if (!chart.contains(e.target)) clear(); });
+  });
+
+  /* Snow stripes: the pointer anywhere over the stripes picks the winter under it, gaps
+     included, so even thin stripes on a phone are easy to hit. The plot is also a slider
+     over the winters, like the other charts. */
+  document.querySelectorAll('[data-stripes]').forEach((chart) => {
+    const plot = chart.querySelector('.chart-plot');
+    const tip = chart.querySelector('.tip');
+    const table = chart.querySelector('table');
+    const stripes = [...chart.querySelectorAll('.stripe')];
+    if (!plot || !tip || !table) return;
+    const rows = [...table.tBodies[0].rows].map((tr) => ({
+      year: +tr.cells[0].dataset.year,
+      pct: Math.round(+tr.cells[1].dataset.v),
+      stations: +tr.cells[2].textContent,
+    }));
+    if (!rows.length || rows.length !== stripes.length) return;
+    let current = rows.length - 1;
+
+    const announce = (i) => {
+      const row = rows[i];
+      plot.setAttribute('aria-valuenow', String(row.year));
+      plot.setAttribute('aria-valuetext', STRIPES.values(row.year, row.pct, row.stations));
+    };
+    Object.entries({ role: 'slider', tabindex: 0, 'aria-label': STRIPES.label, 'aria-orientation': 'horizontal', 'aria-valuemin': rows[0].year, 'aria-valuemax': rows.at(-1).year })
+      .forEach(([name, value]) => plot.setAttribute(name, String(value)));
+    announce(current);
+
+    const render = (i) => {
+      current = i;
+      const row = rows[i];
+      stripes.forEach((s, k) => s.classList.toggle('is-on', k === i));
+      const values = make('table');
+      const tr = values.insertRow();
+      tr.insertCell().textContent = STRIPES.snow;
+      tr.insertCell().textContent = STRIPES.value(row.pct);
+      tip.replaceChildren(make('strong', '', STRIPES.winter(row.year)), values);
+      const c = chart.getBoundingClientRect(), s = stripes[i].getBoundingClientRect(), p = plot.getBoundingClientRect();
+      placeBeside(tip, chart, s.left + s.width / 2 - c.left, p.top + p.height / 2 - c.top, p.top - c.top);
+      announce(i);
+    };
+    const clear = () => {
+      stripes.forEach((s) => s.classList.remove('is-on'));
+      tip.hidden = true;
+    };
+    const at = (e) => {
+      const p = plot.getBoundingClientRect();
+      const f = Math.min(1, Math.max(0, (e.clientX - p.left) / p.width));
+      return Math.min(rows.length - 1, Math.floor(f * rows.length));
+    };
+
+    plot.addEventListener('pointermove', (e) => render(at(e)));
+    plot.addEventListener('pointerdown', (e) => render(at(e)));
     plot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') clear(); });
     plot.addEventListener('focus', () => { if (plot.matches(':focus-visible')) render(current); });
     plot.addEventListener('blur', clear);

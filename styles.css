@@ -376,6 +376,9 @@ a {
 .project-summary { grid-column: 1 / span 5; grid-row: 2; margin-top: var(--space-s); color: var(--ink-2); }
 .project .links { grid-column: 1 / span 5; grid-row: 3; align-self: start; }
 .project-media { grid-column: 6 / -1; grid-row: 1 / span 3; }
+/* The snow card's stripes sit under its summary, beside the scatter. (They take the links'
+   row: that card has no links while its repo is private.) */
+.project-stripes { grid-column: 1 / span 5; grid-row: 3; align-self: start; margin-top: var(--space-m); }
 
 .project h3 { font-size: var(--step-2); }
 .project-meta { margin-top: var(--space-3xs); font-size: var(--step--1); color: var(--ink-3); }
@@ -694,6 +697,42 @@ details[open] summary::before { transform: rotate(45deg); }
   color: var(--ink-3);
 }
 
+/* Stripes (the snow project): one stripe per winter, from red (less snow than a typical
+   winter) through grey (typical) to blue (more). They're a grid with 2px gaps, so the gaps
+   stay 2px at any width, and the key under them is the same colours in the same grid. */
+.chart-stripes { container-type: inline-size; }
+.chart-stripes .chart-plot {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  column-gap: 2px;
+  aspect-ratio: auto;
+  height: clamp(4rem, 18cqw, 6.5rem);
+  margin: var(--space-s) 0 2rem;
+}
+.stripe { background: var(--c); }
+.stripe.is-on { position: relative; z-index: 1; outline: 2px solid var(--ink); outline-offset: 1px; }
+.chart-stripes .tick-x.first { transform: none; }
+.chart-stripes .tick-x.last { transform: translateX(-100%); }
+/* Narrow stripes: the decade next to the last winter would touch its label. */
+@container (max-width: 30rem) {
+  .chart-stripes .tick-x.minor { display: none; }
+}
+
+.stripes-key { max-width: 24rem; font-size: var(--step--1); color: var(--ink-2); }
+.key-words, .key-bar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.key-words { white-space: nowrap; }
+.key-words > :first-child { grid-column: 1 / span 3; }
+.key-words > :nth-child(2) { grid-column: 4; justify-self: center; }
+.key-words > :last-child { grid-column: 5 / span 3; justify-self: end; }
+.key-bar { column-gap: 2px; height: 0.875rem; margin-top: var(--space-3xs); }
+.key-bar i { background: var(--c); }
+.key-edges { position: relative; height: 1.5em; margin-top: var(--space-3xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.key-edges > span { position: absolute; left: calc(var(--k) / 7 * 100%); transform: translateX(-50%); white-space: nowrap; }
+/* A narrow key: only the first edge keeps its % sign, so the six numbers stay apart. */
+@container (max-width: 22rem) {
+  .key-edges > span + span .unit { display: none; }
+}
+
 /* ---------- Footer ---------- */
 
 /* Light text on dark gets a little more line-height and looser tracking than on paper. */
@@ -763,7 +802,10 @@ details[open] summary::before { transform: rotate(45deg); }
   .skills dd { margin-top: var(--space-3xs); }
 
   .project { display: flex; flex-direction: column; gap: var(--space-m); }
-  .project-summary, .project .links, .sheet { margin-top: 0; }
+  .project-summary, .project .links, .project-stripes, .sheet { margin-top: 0; }
+  /* Full width in the column. Shrunk to its content, the stripes chart would have no width,
+     since a size container's content doesn't size it. */
+  .project-stripes { align-self: stretch; }
   .project-summary { max-width: 68ch; }
   .sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-s); }
 }
@@ -908,7 +950,8 @@ details[open] summary::before { transform: rotate(45deg); }
 /* Windows high contrast replaces backgrounds and drops shadows, which would erase the
    chart's keys and markers and the nav's current-section underline. */
 @media (forced-colors: active) {
-  .chart-legend i, .tip td i, .marker, .dot { forced-color-adjust: none; }
+  .chart-legend i, .tip td i, .marker, .dot, .stripe, .key-bar i { forced-color-adjust: none; }
+  .stripe.is-on { outline-color: Highlight; }
   .crosshair { background: CanvasText; }
   .site-nav a[aria-current="true"] { text-decoration: underline 2px; text-underline-offset: 0.4em; }
 }
@@ -922,6 +965,9 @@ details[open] summary::before { transform: rotate(45deg); }
      such as a whole project split across pages instead of leaving half-empty ones. */
   h2, h3, .section-head, .project-head, .subsection-title { break-after: avoid; }
   figure, .chart, .sheet > div, .entry-meta, .compact li, .bullets li { break-inside: avoid; }
+
+  /* Browsers leave out backgrounds when printing, and the stripes are backgrounds. */
+  .stripe, .key-bar i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   /* The phone layout's swipe strip would clip photos on paper; wrap them instead. */
   .photos { overflow: visible; flex-wrap: wrap; margin-inline: 0; padding-inline: 0; }
