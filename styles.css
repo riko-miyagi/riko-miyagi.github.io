@@ -1191,3 +1191,5 @@ details[open] summary::before { transform: rotate(45deg); }
   .site-footer { background: none; color: var(--ink); }
   .site-footer a, .colophon { color: var(--ink); }
 }
+
+.subsection + .skills { margin-top: var(--space-l); padding-top: var(--space-l); border-top: 1px solid var(--line); }
