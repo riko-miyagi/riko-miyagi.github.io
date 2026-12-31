@@ -1193,3 +1193,6 @@ details[open] summary::before { transform: rotate(45deg); }
 }
 
 .subsection + .skills { margin-top: var(--space-l); padding-top: var(--space-l); border-top: 1px solid var(--line); }
+
+/* Keeps a capital first letter, including under browser translation. */
+h2::first-letter, h3::first-letter, dt::first-letter, .chart-tabs button::first-letter { text-transform: uppercase; }
