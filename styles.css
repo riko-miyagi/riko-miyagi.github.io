@@ -1066,6 +1066,16 @@ details[open] summary::before { transform: rotate(45deg); }
   .tick-x.minor { display: none; }
 }
 
+/* Phones: one column for text, and more air between items. */
+@media (max-width: 47.99rem) {
+  .sheet > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); padding-block: var(--space-xs); }
+  .compact-head { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3xs); }
+  .compact > li + li { margin-top: var(--space-l); }
+  .bullets li + li { margin-top: var(--space-s); }
+  .projects > li + li { margin-top: var(--space-2xl); padding-top: var(--space-2xl); }
+  .project { gap: var(--space-s) !important; }
+}
+
 /* Phones in portrait: taller strip photos, capped by the screen's width so the next one
    still peeks in. */
 @media (max-width: 44.99rem) {
